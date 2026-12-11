@@ -194,6 +194,14 @@ body.nav #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .dt>div{display:flex;align-items:baseline;gap:8px}
 .dt b{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .dn{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px;color:var(--g)}
+.dl b{display:block;font-size:clamp(4rem,13vw,11rem);font-weight:600;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.dl span{display:block;margin-top:18px;color:#b5b5b5;font-size:1.1rem}
+.lg{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:#fff;border:1px solid var(--l);overflow:hidden}
+.lg img,.lg svg{width:16px;height:16px;object-fit:contain;color:#000}
+.br .nm{display:flex;align-items:center;gap:8px;min-width:0}
+.nm>span{overflow:hidden;text-overflow:ellipsis}
+.hm .rn{gap:8px}
+.lgs,.ex{display:flex;align-items:center;gap:10px}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -246,7 +254,7 @@ main{margin-left:0;padding-top:64px}
 <a class="it" href="#benchmarks">Benchmarks</a>
 <div class="sub"><a href="#b-score">Score global</a><a href="#b-vitesse">Vitesse</a><a href="#b-ram">Mémoire (RAM)</a><a href="#b-cat">Catégories</a></div>
 </nav>
-<div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener">Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener">GitHub <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
+<div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="huggingfacelogo.png" alt="" onerror="this.parentNode.remove()"></i>Hugging Face</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="githublogo.png" alt="" onerror="this.parentNode.remove()"></i>GitHub</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
 </aside>
 
 <main>
@@ -259,11 +267,13 @@ main{margin-left:0;padding-top:64px}
 <a class="btn" href="#modeles">Voir les modèles <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
 </div>
 </div>
+<!-- Chaque semaine : changer data-to ET le nombre affiché -->
+<section class="dark"><div class="wrap dl rv"><b data-to="40163" data-dur="5000">40 163</b><span>téléchargements de nos modèles sur Hugging Face</span></div></section>
 <section><div class="wrap">
 <div class="head"><h2>Même question, deux vitesses</h2></div>
 <div class="dm">
-<div class="dp wm" data-r="20.2"><div class="dh"><strong>WikiMind 5B small</strong><small>3,0 Go de RAM</small></div><p class="dq">Explique la quantification en une phrase.</p><p class="do"></p><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
-<div class="dp" data-r="4.7"><div class="dh"><strong>gemma-4-12b</strong><small>15,5 Go de RAM</small></div><p class="dq">Explique la quantification en une phrase.</p><p class="do"></p><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
+<div class="dp wm" data-r="20.2"><div class="dh"><strong class="lgs"><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i>WikiMind 5B small</strong><small>3,0 Go de RAM</small></div><p class="dq">Explique la quantification en une phrase.</p><p class="do"></p><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
+<div class="dp" data-r="4.7"><div class="dh"><strong class="lgs"><i class="lg"><img src="googlelogo.png" alt="" onerror="this.parentNode.remove()"></i>gemma-4-12b</strong><small>15,5 Go de RAM</small></div><p class="dq">Explique la quantification en une phrase.</p><p class="do"></p><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
 </div>
 <div class="dn"><span>Vitesses mesurées sur notre banc : 20,2 contre 4,7 jetons par seconde.</span><button class="btn" id="rp">Rejouer</button></div>
 </div></section>
@@ -340,10 +350,10 @@ h.classList.add("split");
 d.querySelectorAll(".head p,.m,.about>div,.fam-t").forEach(function(e){e.classList.add("rv")});
 
 function count(el){
-var to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now(),dur=1900;
+var to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now(),dur=+el.dataset.dur||1900;
 (function f(t){
-var k=Math.min((t-t0)/dur,1),v=k===1?1:1-Math.pow(2,-10*k);
-el.textContent=Math.round(to*v)+suf;
+var k=Math.min((t-t0)/dur,1),v=k===1?1:(el.dataset.dur?1-Math.pow(1-k,3):1-Math.pow(2,-10*k));
+el.textContent=Math.round(to*v).toLocaleString("fr-FR")+suf;
 if(k<1)requestAnimationFrame(f);
 })(t0);
 }
@@ -373,19 +383,25 @@ set(f.querySelector(".tb.on"));
 
 var M=[["WikiMind 5B small",97,20.2,3.0,[100,100,93,92,100,100,100,92]],["WikiMind 5B small speed",96,20.4,3.2,[100,100,93,83,100,100,100,92]],["WikiMind 5B Coder",93,21.4,2.9,[100,83,93,83,92,93,100,100]],["WikiMind 5B Math",85,19.8,2.9,[93,58,93,83,92,64,100,100]],["WikiMind MoE v2 Q8",66,34.1,6.3,[57,17,79,42,92,79,100,67]],["WikiMind MoE v2 Q4",63,51.9,6.4,[71,0,71,50,92,64,100,58]],["WikiMind MoE instruct",54,50.5,6.4,[57,8,50,17,75,71,100,58]],["WikiMind MoE base",24,39.0,10.4,[71,8,0,0,0,64,40,0]],["gemma-4-12b",99,4.7,15.5,[100,100,100,100,100,100,100,92]],["gemma-4-26B-A4B",98,11.7,17.6,[100,100,100,100,100,100,100,83]],["Mistral-Small-24B",96,2.5,18.1,[100,92,100,83,100,100,90,100]],["gemma-4-E4B",95,11.2,6.5,[100,100,93,92,92,93,100,92]],["gpt-oss-20b",94,14.7,18.5,[100,100,86,100,92,93,100,83]],["Qwen3.5-4B",93,10.2,12.4,[100,92,93,92,100,79,90,100]],["gemma-4-E2B",93,18.9,2.9,[100,92,93,83,100,86,100,92]],["Qwen3-8B",91,7.4,12.0,[100,83,100,67,83,93,100,100]],["Phi-4-mini",77,12.7,6.7,[86,75,100,50,92,64,100,50]],["SmolLM2-360M",14,79.1,1.7,[7,8,0,8,8,36,40,8]]];
 function isWm(n){return n.indexOf("WikiMind")===0}
+var LG={gemma:"googlelogo.png",Mistral:"mistrallogo.png","gpt-oss":"openailogo.png",Qwen:"qwenlogo.png",Phi:"microsoftlogo.png",SmolLM:"huggingfacelogo.png"};
+function ic(n){
+if(isWm(n))return '<i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i>';
+for(var k in LG)if(n.indexOf(k)===0)return '<i class="lg"><img src="'+LG[k]+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></i>';
+return "";
+}
 d.querySelectorAll(".bc").forEach(function(el){
 var k=+el.dataset.k,mx=+el.dataset.max,u=el.dataset.u,dec=+el.dataset.d,asc=el.dataset.asc;
 var rows=M.slice().sort(function(a,b){return asc?a[k]-b[k]:b[k]-a[k]});
 el.innerHTML=rows.map(function(m,i){
 var v=m[k],txt=(dec?v.toFixed(dec).replace(".",","):v)+u;
-return '<div class="br'+(isWm(m[0])?" wm":"")+'" style="--n:'+i+'"><span class="nm" title="'+m[0]+'">'+m[0]+'</span><span class="tr"><i style="--v:'+(v/mx*100)+'"></i></span><span class="vl">'+txt+"</span></div>";
+return '<div class="br'+(isWm(m[0])?" wm":"")+'" style="--n:'+i+'"><span class="nm" title="'+m[0]+'">'+ic(m[0])+'<span>'+m[0]+'</span></span><span class="tr"><i style="--v:'+(v/mx*100)+'"></i></span><span class="vl">'+txt+"</span></div>";
 }).join("");
 io.observe(el);
 });
 var hm=d.querySelector(".hm"),CN=["Maths","Logique","Culture","Consignes","Français","Code","Contexte long","Rédaction"];
 var hh='<span></span>'+CN.map(function(c){return '<span class="h">'+c+"</span>"}).join("");
 M.slice().sort(function(a,b){return b[1]-a[1]}).forEach(function(m,r){
-hh+='<span class="rn'+(isWm(m[0])?" wm":"")+'">'+m[0]+"</span>"+m[4].map(function(v,c){
+hh+='<span class="rn'+(isWm(m[0])?" wm":"")+'">'+ic(m[0])+"<span>"+m[0]+"</span></span>"+m[4].map(function(v,c){
 var g=Math.round(244-236*v/100);
 return '<span class="c" style="--n:'+(r*8+c)+";background:rgb("+g+","+g+","+g+");color:"+(v>=45?"#fff":"#000")+'">'+v+"</span>";
 }).join("");
