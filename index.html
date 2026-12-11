@@ -218,6 +218,31 @@ body.nav #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .hero h1{transform:translateY(calc(var(--sp,0)*-50px))}
 .mark{opacity:calc(1 - var(--sp,0)*.7)}
+.dp{min-height:0}
+.ch{flex:1;display:flex;flex-direction:column;gap:12px;min-height:17em}
+.bu,.ba{max-width:90%;padding:11px 16px;font-size:clamp(.98rem,1.2vw,1.08rem);line-height:1.5;letter-spacing:-.005em}
+.bu{align-self:flex-end;border-radius:18px 18px 4px 18px;background:#000;color:#fff}
+.ba{align-self:flex-start;border-radius:18px 18px 18px 4px;background:#f3f3f3;color:#000}
+.wm .bu{background:#fff;color:#000}.wm .ba{background:#1c1c1c;color:#fff}
+.ba .do{display:inline;flex:none;min-height:0;font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.dp:not(.sh) .bu,.dp:not(.sh) .ba{opacity:0}
+.dp.sh .bu{animation:bpop .6s var(--e) both}
+.dp.sh .ba{animation:bpop .6s var(--e) .35s both}
+@keyframes bpop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.ty{display:inline-flex;gap:4px;padding:6px 0}
+.ty i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;animation:tyb 1s ease-in-out infinite}
+.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes tyb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);opacity:.9}}
+.dp.tk .ty{display:none}
+.dp:not(.tk) .do::after{display:none}
+.ib{display:flex;justify-content:space-between;align-items:center;padding:7px 7px 7px 18px;border:1px solid var(--l);border-radius:999px;color:var(--g);font-size:.92rem}
+.wm .ib{border-color:#333;color:#888}
+.sd{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#000;color:#fff}
+.wm .sd{background:#fff;color:#000}
+.sd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp{border:0;height:1px;background:var(--l);margin:10px 12px}
+.vh h1{font-size:clamp(2.4rem,6.4vw,6.4rem)}
+.nx{margin:clamp(50px,7vw,100px) 0 clamp(60px,8vw,110px);border-top:1px solid var(--b)}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -265,10 +290,10 @@ main{margin-left:0;padding-top:64px}
 <div class="sbh"><a class="logo" href="#accueil"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg>WikiMind</a><button id="cl" aria-label="Replier le menu" title="Replier le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
 <nav>
 <a class="it" href="#accueil">Accueil</a>
-<a class="it g" href="#modeles">Modèles</a>
-<div class="sub"><a href="#m-100m">WikiMind 4 100M</a><a href="#m-5b">WikiMind 4 5B E2B</a><a href="#m-moe">MoE 3B A0.9B</a></div>
-<a class="it" href="#benchmarks">Benchmarks</a>
-<div class="sub"><a href="#b-score">Score global</a><a href="#b-vitesse">Vitesse</a><a href="#b-ram">Mémoire (RAM)</a><a href="#b-cat">Catégories</a></div>
+<hr class="sp">
+<a class="it" href="#m-100m">WikiMind 4 100M</a><a class="it" href="#m-5b">WikiMind 4 5B E2B</a><a class="it" href="#m-moe">WikiMind MoE 3B A0.9B</a>
+<hr class="sp">
+<a class="it" href="#b-score">Score global</a><a class="it" href="#b-vitesse">Vitesse</a><a class="it" href="#b-ram">Mémoire (RAM)</a><a class="it" href="#b-cat">Catégories</a>
 </nav>
 <div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="huggingfacelogo.png" alt="" onerror="this.parentNode.remove()"></i>Hugging Face</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="githublogo.png" alt="" onerror="this.parentNode.remove()"></i>GitHub</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
 </aside>
@@ -280,7 +305,7 @@ main{margin-left:0;padding-top:64px}
 <svg class="mark" viewBox="30 60 640 590" role="img" aria-label="Logo WikiMind"><defs><pattern id="hd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".28" stroke-width="1.1"/></pattern><pattern id="hl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".26" stroke-width="1"/></pattern><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g filter="url(#rough)"><g class="pi" style="--dx:-150;--dy:-110;--dr:-12;--z:26;--i:0"><g class="pc"><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="#000"/><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="url(#hd)"/><path class="ol" d="M46 187 L221 78 L221 262 L55 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:-60;--dy:-150;--dr:9;--z:40;--i:1"><g class="pc"><path d="M55 355 L221 262 L342 355 Z" fill="#b9b9b9"/><path d="M55 355 L221 262 L342 355 Z" fill="url(#hl)"/><path class="ol" d="M55 355 L221 262 L342 355 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-120;--dy:110;--dr:10;--z:32;--i:2"><g class="pc"><path d="M55 355 L342 355 L221 447 Z" fill="#111"/><path d="M55 355 L342 355 L221 447 Z" fill="url(#hd)"/><path class="ol" d="M55 355 L342 355 L221 447 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:110;--dy:-120;--dr:-9;--z:36;--i:3"><g class="pc"><path d="M481 262 L362 355 L645 355 Z" fill="#111"/><path d="M481 262 L362 355 L645 355 Z" fill="url(#hd)"/><path class="ol" d="M481 262 L362 355 L645 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:70;--dr:12;--z:44;--i:4"><g class="pc"><path d="M362 355 L645 355 L490 449 Z" fill="#b9b9b9"/><path d="M362 355 L645 355 L490 449 Z" fill="url(#hl)"/><path class="ol" d="M362 355 L645 355 L490 449 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:150;--dy:150;--dr:-10;--z:28;--i:5"><g class="pc"><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="#000"/><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="url(#hd)"/><path class="ol" d="M484 450 L657 355 L657 542 L483 635 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:-150;--dr:18;--z:56;--i:6"><g class="pc"><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="#5a5a5a"/><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="url(#hl)"/><path class="ol" d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-170;--dy:140;--dr:-18;--z:60;--i:7"><g class="pc"><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="#5a5a5a"/><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="url(#hl)"/><path class="ol" d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" pathLength="1" stroke="#444"/></g></g></g></svg>
 <div class="hero-foot">
 <p>WikiMind publie des modèles de langage open source, pensés pour le français, qui tournent sur un simple ordinateur.</p>
-<a class="btn" href="#modeles">Voir les modèles <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+<a class="btn" href="#m-5b">Voir les modèles <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
 </div>
 </div>
 <!-- Chaque semaine : changer data-to ET le nombre affiché -->
@@ -288,10 +313,10 @@ main{margin-left:0;padding-top:64px}
 <section><div class="wrap">
 <div class="head"><h2>Même question, deux vitesses</h2></div>
 <div class="dm">
-<div class="dp wm" data-r="20.2"><div class="dh"><strong class="lgs"><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i>WikiMind 5B small</strong><small>3,0 Go de RAM</small></div><p class="dq">Explique la quantification en une phrase.</p><p class="do"></p><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
-<div class="dp" data-r="4.7"><div class="dh"><strong class="lgs"><i class="lg"><img src="googlelogo.png" alt="" onerror="this.parentNode.remove()"></i>gemma-4-12b</strong><small>15,5 Go de RAM</small></div><p class="dq">Explique la quantification en une phrase.</p><p class="do"></p><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
+<div class="dp wm" data-r="20.2"><div class="dh"><strong class="lgs"><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i>WikiMind 5B small</strong><small>3,0 Go de RAM</small></div><div class="ch"><p class="bu"></p><p class="ba"><span class="ty"><i></i><i></i><i></i></span><span class="do"></span></p></div><div class="ib"><span>Écrire un message…</span><i class="sd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
+<div class="dp" data-r="4.7"><div class="dh"><strong class="lgs"><i class="lg"><img src="googlelogo.png" alt="" onerror="this.parentNode.remove()"></i>gemma-4-12b</strong><small>15,5 Go de RAM</small></div><div class="ch"><p class="bu"></p><p class="ba"><span class="ty"><i></i><i></i><i></i></span><span class="do"></span></p></div><div class="ib"><span>Écrire un message…</span><i class="sd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div><div class="dt"><div><b class="tc">0</b><span>jetons</span></div><b class="fin"></b></div></div>
 </div>
-<div class="dn"><span>Vitesses mesurées sur notre banc : 20,2 contre 4,7 jetons par seconde.</span><button class="btn" id="rp">Rejouer</button></div>
+<div class="dn"><span>Vitesses mesurées sur notre banc : 20,2 contre 4,7 jetons par seconde.</span><button class="btn" id="rp">Autre question</button></div>
 </div></section>
 <section><div class="wrap">
 <div class="head"><h2>Trois familles</h2></div>
@@ -304,26 +329,40 @@ main{margin-left:0;padding-top:64px}
 <div class="stat rv"><b data-to="412">412</b><span>tok/s en lecture du prompt, 1er du classement</span></div>
 <div class="stat rv"><b data-to="27">27</b><span>modèles publiés sur Hugging Face</span></div>
 </div>
-<div style="margin-top:48px"><a class="btn" href="#benchmarks">Voir les benchmarks <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
+<div style="margin-top:48px"><a class="btn" href="#b-score">Voir les benchmarks <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
 </div></section>
 </div>
 
-<div class="view" id="modeles">
+<div class="view" id="m-100m">
 <div class="wrap">
-<div class="vh"><h1>Modèles</h1><p>Choisis une variante pour voir sa fiche.</p></div>
-<div id="m-100m"><div class="fam-t"><h2>WikiMind 4 100M</h2><p>Entraîné de zéro, 100 millions de paramètres.</p></div>
+<div class="vh"><h1>WikiMind 4 100M</h1><p>Entraîné de zéro, 100 millions de paramètres. Choisis une variante pour voir sa fiche.</p></div>
+
 <article class="fm rv"><div class="fh"><h3>Chat</h3><p>Un même modèle, plusieurs checkpoints de fine-tuning.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-chat-sft1" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft1" data-d="Premier checkpoint du fine-tuning de conversation." data-s=""><span>sft1</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-100M-chat-sft2-4k" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft2-4k" data-d="Deuxième checkpoint, avec un contexte de 4k tokens." data-s=""><span>sft2-4k</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-chat-rag-4k" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-chat-rag-4k" data-d="Checkpoint orienté RAG, avec un contexte de 4k tokens." data-s=""><span>rag-4k</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
 <article class="fm rv"><div class="fh"><h3>Complétion</h3><p>Entraîné de zéro, avec une version GGUF.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-completion-v2" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v2" data-d="Deuxième checkpoint du modèle de complétion." data-s=""><span>v2</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-100M-completion-v3" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v3" data-d="Troisième checkpoint du modèle de complétion." data-s=""><span>v3</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-100M-completion" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion" data-d="Version courante du modèle de complétion." data-s=""><span>courant</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-completion-GGUF" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion-GGUF" data-d="Version quantifiée au format GGUF, prête pour llama.cpp. Plus de 1,7k téléchargements." data-s=""><span>GGUF</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
-<article class="fm rv"><div class="fh"><h3>Engram</h3><p>Recherches sur une architecture alternative.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-engram-v5" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v5" data-d="Cinquième itération de l’expérience engram." data-s=""><span>v5</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-engram-v6" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v6" data-d="Sixième itération de l’expérience engram." data-s=""><span>v6</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article></div>
-<div id="m-5b" style="margin-top:60px"><div class="fam-t"><h2>WikiMind 4 5B E2B</h2></div><article class="fm rv"><div class="fh"><h3>WikiMind 4 5B E2B</h3><p>Cinq milliards de paramètres, en Q4_K_M.</p></div><div class="fm-g"><div class="lst"><button class="tb on" data-n="wikimind-4-5B-E2B-small" data-u="https://huggingface.co/Tom09S/models" data-d="Le modèle généraliste. Troisième du classement global." data-s="Score global|97 %;Génération|20,2 tok/s;Lecture du prompt|404 tok/s;RAM au pic|3,0 Go"><span>small</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-5B-E2B-small (speed)" data-u="https://huggingface.co/Tom09S/models" data-d="Variante optimisée pour la vitesse. Première en lecture du prompt." data-s="Score global|96 %;Génération|20,4 tok/s;Lecture du prompt|412 tok/s;RAM au pic|3,2 Go"><span>small speed</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="WikiMind-4-5B-E2B-Coder" data-u="https://huggingface.co/Tom09S/models" data-d="Spécialisé dans le code, avec la RAM la plus basse de la famille." data-s="Score global|93 %;Génération|21,4 tok/s;Lecture du prompt|398 tok/s;RAM au pic|2,9 Go"><span>Coder</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="WikiMind-4-5B-E2B-Math-GGUF" data-u="https://huggingface.co/Tom09S/WikiMind-4-5B-E2B-Math-GGUF" data-d="Spécialisé en mathématiques. Plus de 3,3k téléchargements." data-s="Score global|85 %;Génération|19,8 tok/s;Lecture du prompt|340 tok/s;RAM au pic|2,9 Go"><span>Math</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article></div>
-<div id="m-moe" style="margin-top:60px"><div class="fam-t"><h2>WikiMind MoE</h2></div><article class="fm rv"><div class="fh"><h3>WikiMind MoE 3B A0.9B</h3><p>3B de paramètres dont 0,9B actifs, de la base à la v2.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-moe-3B-A0.9B" data-u="https://huggingface.co/Tom09S/models" data-d="Le modèle de base, avant fine-tuning d’instructions." data-s="Score global|24 %;Génération|39,0 tok/s;Lecture du prompt|186 tok/s;RAM au pic|10,4 Go"><span>base</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-moe-3B-A0.9B-instruct" data-u="https://huggingface.co/Tom09S/models" data-d="Première version fine-tunée sur les instructions." data-s="Score global|54 %;Génération|50,5 tok/s;Lecture du prompt|199 tok/s;RAM au pic|6,4 Go"><span>instruct</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-moe-3B-A0.9B-instruct-v2" data-u="https://huggingface.co/Tom09S/models" data-d="Deuxième version, la plus rapide de la famille." data-s="Score global|63 %;Génération|51,9 tok/s;Lecture du prompt|216 tok/s;RAM au pic|6,4 Go"><span>v2 Q4</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-moe-3B-A0.9B-instruct-v2 (Q8_0)" data-u="https://huggingface.co/Tom09S/models" data-d="La v2 en Q8_0, plus précise mais plus lente." data-s="Score global|66 %;Génération|34,1 tok/s;Lecture du prompt|144 tok/s;RAM au pic|6,3 Go"><span>v2 Q8</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article></div>
-<div style="padding:30px 0 clamp(60px,8vw,110px)"><a class="btn" href="https://huggingface.co/Tom09S/models" target="_blank" rel="noopener">Tous les modèles (27) <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
+<article class="fm rv"><div class="fh"><h3>Engram</h3><p>Recherches sur une architecture alternative.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-engram-v5" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v5" data-d="Cinquième itération de l’expérience engram." data-s=""><span>v5</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-engram-v6" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v6" data-d="Sixième itération de l’expérience engram." data-s=""><span>v6</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
+<div class="nx"><a class="m" href="#m-5b"><strong>Voir WikiMind 4 5B E2B</strong><small>5B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#m-moe"><strong>Voir WikiMind MoE 3B A0.9B</strong><small>3B A0.9B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="https://huggingface.co/Tom09S/models" target="_blank" rel="noopener"><strong>Tous les modèles (27)</strong><small>Hugging Face</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
 </div>
 </div>
 
-<div class="view" id="benchmarks">
+<div class="view" id="m-5b">
 <div class="wrap">
-<div class="vh"><h1>Benchmarks</h1><p>Qualité, vitesse et mémoire, en Q4_K_M.</p></div>
+<div class="vh"><h1>WikiMind 4 5B E2B</h1><p>Cinq milliards de paramètres, quantifiés en Q4_K_M.</p></div>
+<article class="fm rv"><div class="fh"><h3>WikiMind 4 5B E2B</h3><p>Cinq milliards de paramètres, en Q4_K_M.</p></div><div class="fm-g"><div class="lst"><button class="tb on" data-n="wikimind-4-5B-E2B-small" data-u="https://huggingface.co/Tom09S/models" data-d="Le modèle généraliste. Troisième du classement global." data-s="Score global|97 %;Génération|20,2 tok/s;Lecture du prompt|404 tok/s;RAM au pic|3,0 Go"><span>small</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-5B-E2B-small (speed)" data-u="https://huggingface.co/Tom09S/models" data-d="Variante optimisée pour la vitesse. Première en lecture du prompt." data-s="Score global|96 %;Génération|20,4 tok/s;Lecture du prompt|412 tok/s;RAM au pic|3,2 Go"><span>small speed</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="WikiMind-4-5B-E2B-Coder" data-u="https://huggingface.co/Tom09S/models" data-d="Spécialisé dans le code, avec la RAM la plus basse de la famille." data-s="Score global|93 %;Génération|21,4 tok/s;Lecture du prompt|398 tok/s;RAM au pic|2,9 Go"><span>Coder</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="WikiMind-4-5B-E2B-Math-GGUF" data-u="https://huggingface.co/Tom09S/WikiMind-4-5B-E2B-Math-GGUF" data-d="Spécialisé en mathématiques. Plus de 3,3k téléchargements." data-s="Score global|85 %;Génération|19,8 tok/s;Lecture du prompt|340 tok/s;RAM au pic|2,9 Go"><span>Math</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
+<div class="nx"><a class="m" href="#m-100m"><strong>Voir WikiMind 4 100M</strong><small>100M</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#m-moe"><strong>Voir WikiMind MoE 3B A0.9B</strong><small>3B A0.9B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="https://huggingface.co/Tom09S/models" target="_blank" rel="noopener"><strong>Tous les modèles (27)</strong><small>Hugging Face</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
+</div>
+</div>
+
+<div class="view" id="m-moe">
+<div class="wrap">
+<div class="vh"><h1>WikiMind MoE 3B A0.9B</h1><p>Un mélange d’experts : 3B de paramètres dont 0,9B actifs.</p></div>
+<article class="fm rv"><div class="fh"><h3>WikiMind MoE 3B A0.9B</h3><p>3B de paramètres dont 0,9B actifs, de la base à la v2.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-moe-3B-A0.9B" data-u="https://huggingface.co/Tom09S/models" data-d="Le modèle de base, avant fine-tuning d’instructions." data-s="Score global|24 %;Génération|39,0 tok/s;Lecture du prompt|186 tok/s;RAM au pic|10,4 Go"><span>base</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-moe-3B-A0.9B-instruct" data-u="https://huggingface.co/Tom09S/models" data-d="Première version fine-tunée sur les instructions." data-s="Score global|54 %;Génération|50,5 tok/s;Lecture du prompt|199 tok/s;RAM au pic|6,4 Go"><span>instruct</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-moe-3B-A0.9B-instruct-v2" data-u="https://huggingface.co/Tom09S/models" data-d="Deuxième version, la plus rapide de la famille." data-s="Score global|63 %;Génération|51,9 tok/s;Lecture du prompt|216 tok/s;RAM au pic|6,4 Go"><span>v2 Q4</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-moe-3B-A0.9B-instruct-v2 (Q8_0)" data-u="https://huggingface.co/Tom09S/models" data-d="La v2 en Q8_0, plus précise mais plus lente." data-s="Score global|66 %;Génération|34,1 tok/s;Lecture du prompt|144 tok/s;RAM au pic|6,3 Go"><span>v2 Q8</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
+<div class="nx"><a class="m" href="#m-100m"><strong>Voir WikiMind 4 100M</strong><small>100M</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#m-5b"><strong>Voir WikiMind 4 5B E2B</strong><small>5B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="https://huggingface.co/Tom09S/models" target="_blank" rel="noopener"><strong>Tous les modèles (27)</strong><small>Hugging Face</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
+</div>
+</div>
+
+<div class="view" id="b-score">
+<div class="wrap">
+<div class="vh"><h1>Score global</h1><p>Plus c’est haut, mieux c’est.</p></div>
 <div class="dark" style="padding:clamp(24px,4vw,50px);border-radius:24px;margin-bottom:clamp(40px,6vw,80px)">
 <div class="cards">
 <div class="stat rv"><b data-to="97" data-suf=" %">97 %</b><span>score global, 3e place</span></div>
@@ -332,11 +371,34 @@ main{margin-left:0;padding-top:64px}
 <div class="stat rv"><b data-to="20" data-suf=" tok/s">20 tok/s</b><span>en génération, fluide dès 10</span></div>
 </div></div>
 <div class="leg"><span><i class="k wm"></i>WikiMind</span><span><i class="k"></i>Autres modèles</span></div>
-<div class="bs" id="b-score"><div class="head"><h2>Score global</h2><p>Plus c’est haut, mieux c’est.</p></div><div class="bc" data-k="1" data-max="100" data-u=" %" data-d="0"></div></div>
-<div class="bs" id="b-vitesse"><div class="head"><h2>Vitesse de génération</h2><p>Jetons par seconde. Plus c’est haut, mieux c’est.</p></div><div class="bc" data-k="2" data-max="80" data-u=" tok/s" data-d="1"></div></div>
-<div class="bs" id="b-ram"><div class="head"><h2>RAM au pic</h2><p>En Go. Plus c’est bas, mieux c’est.</p></div><div class="bc" data-k="3" data-max="20" data-u=" Go" data-d="1" data-asc="1"></div></div>
-<div class="bs" id="b-cat"><div class="head"><h2>Score par catégorie</h2><p>De 0 % (clair) à 100 % (foncé).</p></div><div class="grad"></div><div class="scale"><span>0</span><span>100</span></div><div class="hmw"><div class="hm"></div></div></div>
-<div style="height:clamp(60px,8vw,110px)"></div>
+<div class="bs"><div class="bc" data-k="1" data-max="100" data-u=" %" data-d="0"></div></div>
+<div class="nx"><a class="m" href="#b-vitesse"><strong>Voir vitesse</strong><small>Jetons par seconde</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-ram"><strong>Voir mémoire (RAM)</strong><small>Go au pic</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-cat"><strong>Voir catégories</strong><small>Par domaine</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
+</div>
+</div>
+
+<div class="view" id="b-vitesse">
+<div class="wrap">
+<div class="vh"><h1>Vitesse de génération</h1><p>Jetons par seconde. Plus c’est haut, mieux c’est.</p></div>
+<div class="leg"><span><i class="k wm"></i>WikiMind</span><span><i class="k"></i>Autres modèles</span></div>
+<div class="bs"><div class="bc" data-k="2" data-max="80" data-u=" tok/s" data-d="1"></div></div>
+<div class="nx"><a class="m" href="#b-score"><strong>Voir score global</strong><small>Réussite aux tests</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-ram"><strong>Voir mémoire (RAM)</strong><small>Go au pic</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-cat"><strong>Voir catégories</strong><small>Par domaine</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
+</div>
+</div>
+
+<div class="view" id="b-ram">
+<div class="wrap">
+<div class="vh"><h1>RAM au pic</h1><p>En Go. Plus c’est bas, mieux c’est.</p></div>
+<div class="leg"><span><i class="k wm"></i>WikiMind</span><span><i class="k"></i>Autres modèles</span></div>
+<div class="bs"><div class="bc" data-k="3" data-max="20" data-u=" Go" data-d="1" data-asc="1"></div></div>
+<div class="nx"><a class="m" href="#b-score"><strong>Voir score global</strong><small>Réussite aux tests</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-vitesse"><strong>Voir vitesse</strong><small>Jetons par seconde</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-cat"><strong>Voir catégories</strong><small>Par domaine</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
+</div>
+</div>
+
+<div class="view" id="b-cat">
+<div class="wrap">
+<div class="vh"><h1>Score par catégorie</h1><p>De 0 % (clair) à 100 % (foncé).</p></div>
+<div class="bs"><div class="grad"></div><div class="scale"><span>0</span><span>100</span></div><div class="hmw"><div class="hm"></div></div></div>
+<div class="nx"><a class="m" href="#b-score"><strong>Voir score global</strong><small>Réussite aux tests</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-vitesse"><strong>Voir vitesse</strong><small>Jetons par seconde</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#b-ram"><strong>Voir mémoire (RAM)</strong><small>Go au pic</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
 </div>
 </div>
 
@@ -423,19 +485,24 @@ return '<span class="c" style="--n:'+(r*8+c)+";background:rgb("+g+","+g+","+g+")
 });
 hm.innerHTML=hh;io.observe(hm);
 
-var DT="Quantifier un modèle, c’est réduire la précision de ses poids pour qu’il prenne moins de mémoire et réponde plus vite.",T=[];
-DT.split(" ").forEach(function(w,i){for(var k=0;k<w.length;k+=4)T.push((k||!i?"":" ")+w.slice(k,k+4))});
+var QA=[["C’est quoi la quantification ?", "Quantifier un modèle, c’est réduire la précision de ses poids, par exemple de 16 à 4 bits, pour qu’il prenne beaucoup moins de mémoire et réponde plus vite, avec une perte de qualité minime."], ["À quoi sert le format GGUF ?", "GGUF regroupe le modèle et ses réglages dans un seul fichier quantifié, que llama.cpp charge directement sur un ordinateur ordinaire, sans carte graphique ni installation compliquée."], ["Un modèle MoE, ça veut dire quoi ?", "MoE signifie mélange d’experts : le modèle contient beaucoup de paramètres mais n’en active qu’une petite partie à chaque jeton, ce qui le rend bien plus rapide qu’un modèle classique."], ["C’est quoi un jeton ?", "Un jeton est un morceau de texte, souvent un mot court ou une partie de mot. Les modèles lisent et écrivent en jetons, et leur vitesse se mesure en jetons par seconde."], ["Pourquoi faire tourner un modèle en local ?", "En local, tes textes restent sur ta machine, tu ne paies aucun abonnement et tu peux travailler sans connexion. Les petits modèles rendent ça possible même sur un portable."], ["Que veut dire open source pour un modèle ?", "Les poids du modèle sont publiés : tu peux les télécharger, les lancer chez toi, les étudier et les adapter à tes besoins, au lieu de dépendre d’un service fermé."], ["C’est quoi le RAG ?", "Le RAG ajoute une étape de recherche : le modèle consulte d’abord tes documents, puis répond en s’appuyant dessus. Ça réduit les erreurs et permet de citer ses sources."], ["Comment éviter qu’un modèle invente des choses ?", "Donne-lui des documents fiables à citer, demande-lui d’avouer quand il ne sait pas et vérifie les chiffres importants. Aucun modèle n’est infaillible, même les plus grands."], ["C’est quoi le fine-tuning ?", "Le fine-tuning reprend un modèle déjà entraîné et le poursuit sur des exemples ciblés, comme des conversations ou du code, pour le spécialiser sans repartir de zéro."], ["Quelle différence entre CPU et GPU ?", "Un GPU fait énormément de calculs en parallèle, ce qui accélère les modèles. Un CPU est plus lent, mais les petits modèles quantifiés y tournent très bien aujourd’hui."], ["Qu’est-ce que la fenêtre de contexte ?", "C’est la quantité de texte que le modèle garde en tête en même temps : ta question, l’historique de la conversation et ses propres réponses, mesurée en jetons."], ["À quoi sert la température ?", "La température règle le hasard des réponses. Basse, le modèle choisit les mots les plus probables et reste sobre ; haute, il devient plus varié, mais aussi moins fiable."], ["Pourquoi un modèle de 5 milliards de paramètres ?", "C’est un bon compromis : assez gros pour bien comprendre et rédiger en français, assez petit pour tenir en quelques gigaoctets de mémoire et répondre vite sur un PC."], ["Que fait llama.cpp ?", "llama.cpp est un moteur écrit en C++ qui exécute les modèles de langage sur des machines modestes. C’est lui qui lit les fichiers GGUF et génère le texte."], ["Comment mesurer la qualité d’un modèle ?", "On lui pose des séries de questions dans plusieurs catégories, comme les maths, la logique ou le français, puis on compte les bonnes réponses. Le score global est ce pourcentage."], ["Pourquoi entraîner un modèle en français ?", "Les grands modèles sont surtout entraînés sur de l’anglais. Un modèle pensé pour le français gère mieux les accords, les expressions et les tournures du quotidien."], ["C’est quoi un embedding ?", "Un embedding transforme un texte en une liste de nombres qui capture son sens. Deux phrases proches par le sens ont des listes proches, ce qui sert à la recherche."], ["Que veut dire distillation ?", "La distillation entraîne un petit modèle à imiter les réponses d’un plus grand. On garde une bonne part de ses capacités pour une fraction du coût de calcul."], ["Pourquoi la RAM compte autant ?", "Le modèle doit être chargé entièrement en mémoire pour répondre vite. Plus il est lourd, plus il demande de RAM, d’où l’intérêt de la quantification et des petits modèles."], ["Comment bien écrire un prompt ?", "Sois précis : explique le contexte, le résultat attendu et le format voulu. Un ou deux exemples dans la consigne aident souvent plus que de longues explications."]],last=-1,T=[];
+function pick(){var i;do{i=Math.floor(Math.random()*QA.length)}while(i===last);last=i;return QA[i]}
+function tok(t){var o=[];t.split(" ").forEach(function(w,i){for(var k=0;k<w.length;k+=4)o.push((k||!i?"":" ")+w.slice(k,k+4))});return o}
 var dm=d.querySelector(".dm"),dps=[].slice.call(dm.querySelectorAll(".dp")),run=0;
 function play(){
-var id=++run,t0=performance.now();
-dps.forEach(function(p){p.classList.remove("done");p.querySelector(".fin").textContent=""});
+var id=++run,t0=performance.now(),qa=pick();T=tok(qa[1]);
+dps.forEach(function(p){
+p.classList.remove("sh","tk","done");void p.offsetWidth;p.classList.add("sh");
+p.querySelector(".bu").textContent=qa[0];p.querySelector(".do").textContent="";
+p.querySelector(".tc").textContent="0";p.querySelector(".fin").textContent="";
+});
 (function f(t){
 if(id!==run)return;
 var all=true;
 dps.forEach(function(p){
-var r=+p.dataset.r,n=reduce?T.length:Math.min(T.length,Math.floor((t-t0)*r/1000));
-p.querySelector(".do").textContent=T.slice(0,n).join("");
-p.querySelector(".tc").textContent=n;
+var r=+p.dataset.r,e=t-t0-(reduce?0:1100),n=reduce?T.length:Math.min(T.length,Math.max(0,Math.floor(e*r/1000)));
+if(n>0&&!p.classList.contains("tk")){p.classList.add("tk")}
+if(n>0){p.querySelector(".do").textContent=T.slice(0,n).join("");p.querySelector(".tc").textContent=n}
 if(n>=T.length){if(!p.classList.contains("done")){p.classList.add("done");p.querySelector(".fin").textContent=(T.length/r).toFixed(1).replace(".",",")+" s"}}else all=false;
 });
 if(!all)requestAnimationFrame(f);
@@ -448,6 +515,7 @@ var views=[].slice.call(d.querySelectorAll(".view")),links=[].slice.call(d.query
 function size(){}
 function route(){
 var id=decodeURIComponent(location.hash.slice(1))||"accueil";
+id={modeles:"m-5b",benchmarks:"b-score"}[id]||id;
 var el=d.getElementById(id);if(!el)el=d.getElementById("accueil");
 var v=el.classList.contains("view")?el:el.closest(".view");
 if(v!==cur){
@@ -467,15 +535,6 @@ addEventListener("hashchange",route);
 route();
 addEventListener("resize",size);
 
-var spy=new IntersectionObserver(function(es){
-es.forEach(function(e){
-if(!e.isIntersecting)return;
-links.forEach(function(a){if(a.closest(".sub"))a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)});
-var pv=d.querySelector('#sb .it[href="#'+e.target.closest(".view").id+'"]');
-if(pv)pv.classList.toggle("on",!d.querySelector("#sb .sub a.on"));
-});
-},{rootMargin:"-25% 0px -65% 0px"});
-["m-100m","m-5b","m-moe","b-score","b-vitesse","b-ram","b-cat"].forEach(function(i){spy.observe(d.getElementById(i))});
 
 var x=0,vel=0,dir=-1,last=scrollY;
 var mark=d.querySelector(".mark"),mx=0,my=0,tmx=0,tmy=0;
