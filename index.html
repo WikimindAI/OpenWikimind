@@ -252,6 +252,19 @@ body.nav #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 #inst{display:flex;align-items:center;width:100%;margin-top:4px;padding:8px 12px;border-radius:9px;color:#000;background:#f3f3f3;font-size:.9rem;font-weight:500;text-align:left;transition:background .25s,color .25s}
 #inst:hover{background:#000;color:#fff}
 #inst[hidden]{display:none}
+#pwa{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;gap:14px;align-items:flex-start;width:min(370px,calc(100vw - 32px));padding:16px;border-radius:18px;background:#000;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;transform:translateY(26px);pointer-events:none;transition:transform .8s var(--e),opacity .5s var(--e)}
+#pwa.on{opacity:1;transform:none;pointer-events:auto}
+#pwa[hidden]{display:none}
+#pwa .lg{width:40px;height:40px;border-radius:11px;border:0}
+#pwa .lg svg{width:26px;height:26px}
+#pwa strong{display:block;font-weight:600;letter-spacing:-.02em}
+#pwa p{margin-top:2px;font-size:.9rem;line-height:1.4;color:#b5b5b5}
+.pbt{display:flex;gap:8px;margin-top:12px}
+.pb,.pn{padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:600;transition:background .3s,color .3s}
+.pb{background:#fff;color:#000}.pb:hover{background:#d9d9d9}
+.pn{color:#b5b5b5}.pn:hover{color:#fff}
+#pwa:not(.ios) .pt2,.ios .pt1,.ios .pb{display:none}
+@media(max-width:900px){#pwa{left:16px;right:16px;width:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -590,13 +603,24 @@ requestAnimationFrame(tick);
 if(!reduce)requestAnimationFrame(tick);
 })();
 </script>
+<div id="pwa" role="dialog" aria-label="Installer l’application" hidden><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i><div><strong>Installer WikiMind</strong><p class="pt1">Un accès direct depuis ton écran, même sans connexion.</p><p class="pt2">Touche Partager, puis « Sur l’écran d’accueil ».</p><div class="pbt"><button class="pb" id="pi">Installer</button><button class="pn" id="pn">Plus tard</button></div></div></div>
 <script>
 if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 (function(){
-var ev=null,b=document.getElementById("inst");
-addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false});
-b.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true})});
-addEventListener("appinstalled",function(){b.hidden=true});
+var ev=null,b=document.getElementById("inst"),box=document.getElementById("pwa"),KEY="pwaNo";
+var st=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+function skipped(){try{return Date.now()-(+localStorage.getItem(KEY)||0)<6048e5}catch(e){return false}}
+function hide(later){box.classList.remove("on");setTimeout(function(){box.hidden=true},800);if(later)try{localStorage.setItem(KEY,Date.now())}catch(e){}}
+function show(){if(st||skipped())return;box.hidden=false;void box.offsetWidth;box.classList.add("on")}
+function later(){setTimeout(show,Math.max(500,7000-performance.now()))}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;if(!st)b.hidden=false;later()});
+if(ios&&!st){box.classList.add("ios");document.getElementById("pn").textContent="OK";later()}
+document.getElementById("pi").addEventListener("click",function(){inst()});
+b.addEventListener("click",function(){inst()});
+function inst(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true;hide(false)})}
+document.getElementById("pn").addEventListener("click",function(){hide(true)});
+addEventListener("appinstalled",function(){b.hidden=true;hide(false)});
 })();
 </script>
 </body>
