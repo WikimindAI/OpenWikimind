@@ -3,130 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WikiMind - Modèles d'IA open source</title>
-<meta name="description" content="WikiMind publie des modèles de langage ouverts, compacts et efficaces, entraînés en français et disponibles sur Hugging Face.">
+<title>WikiMind - Modèles d’IA open source</title>
+<meta name="description" content="WikiMind publie des modèles de langage ouverts, compacts et efficaces, entraînés en français, avec leurs benchmarks complets.">
 <link rel="icon" href="wikimind.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>
-:root{--w:#fff;--b:#000;--g:#8a8a8a;--l:#e6e6e6;--e:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4.5vw,64px)}
+:root{--w:#fff;--b:#000;--g:#8a8a8a;--l:#e6e6e6;--e:cubic-bezier(.16,1,.3,1);--sw:268px;--pad:clamp(20px,4vw,60px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Geist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--w);color:var(--b);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.wrap{padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
+h1,h2,h3{font-weight:600;letter-spacing:-.05em;line-height:.95}
+h1{font-size:clamp(2.8rem,7.6vw,8rem)}
+h2{font-size:clamp(2.2rem,5.2vw,4.8rem)}
+section{padding:clamp(70px,9vw,130px) 0}
+.wrap{padding:0 var(--pad)}
 .dark{background:var(--b);color:var(--w)}
-h1,h2{font-weight:600;letter-spacing:-.055em;line-height:.92}
-h1{font-size:clamp(3rem,10vw,9.5rem)}
-h2{font-size:clamp(2.2rem,6vw,5.4rem)}
-section{padding:clamp(80px,11vw,150px) 0}
-header{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;mix-blend-mode:difference;pointer-events:none}
-.bar{display:flex;align-items:center;justify-content:space-between;height:76px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
-.bar a{pointer-events:auto;text-decoration:none;font-weight:600}
-.logo{display:flex;align-items:center;gap:12px;letter-spacing:-.03em;font-size:1.2rem}
-.logo img{width:34px;height:34px;object-fit:contain;filter:invert(1)}
-nav{display:flex;gap:34px}
-nav a{font-weight:500;font-size:.96rem;position:relative}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--e)}
-nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.hero{min-height:100svh;display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:40px;padding:130px 0 40px}
+#sb{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--b);color:var(--w);z-index:60;display:flex;flex-direction:column;padding:26px 18px 22px;overflow-y:auto;transition:transform .7s var(--e)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:1.25rem;letter-spacing:-.03em;padding:0 10px 30px}
+.logo img{width:36px;height:36px;object-fit:contain;filter:invert(1)}
+#sb nav{display:flex;flex-direction:column;gap:2px}
+.it{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:.98rem;text-align:left;color:#bdbdbd;transition:background .4s var(--e),color .4s var(--e)}
+.it:hover{background:#161616;color:#fff}
+.it.on{color:#fff;background:#1c1c1c}
+.it.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:#fff}
+.chv{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .5s var(--e)}
+.grp.open .chv{transform:rotate(180deg)}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.grp.open .sub{grid-template-rows:1fr}
+.ext{margin-top:auto;padding:22px 12px 0;font-size:.85rem;color:#777;border-top:1px solid #222}
+.ext a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#bdbdbd;padding:6px 0}
+.ext a:hover{color:#fff}
+#top{display:none}
+main{margin-left:var(--sw)}
+.view{display:none}
+.view.on{display:block;animation:vin 1s var(--e) both}
+@keyframes vin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+[id]{scroll-margin-top:24px}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.45fr 1fr;align-items:end;gap:36px;padding:60px 0 36px}
 .hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 b{display:block;font-weight:inherit;animation:up 1.2s var(--e) both}
 .hero h1 span:nth-child(1) b{animation-delay:1.15s}
 .hero h1 span:nth-child(2) b{animation-delay:1.27s}
 .hero h1 span:nth-child(3) b{animation-delay:1.39s}
 @keyframes up{from{transform:translateY(112%) rotate(4deg)}to{transform:none}}
-.mark{justify-self:end;width:min(100%,540px);height:auto;overflow:visible;mix-blend-mode:multiply}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.hero-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;padding-top:24px;border-top:1px solid var(--b)}
-.hero-foot p{max-width:44ch;font-size:1.1rem}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:500;transition:background .5s var(--e),color .5s var(--e),transform .5s var(--e)}
-.btn:hover{background:var(--b);color:var(--w)}
-.dark .btn:hover{background:var(--w);color:var(--b)}
-.marquee{background:var(--b);color:var(--w);overflow:hidden;padding:clamp(22px,3.5vw,40px) 0;white-space:nowrap}
-.marquee div{display:inline-block;font-size:clamp(1.6rem,4vw,3.4rem);font-weight:600;letter-spacing:-.04em;will-change:transform}
-.marquee span{margin-right:.8em}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(40px,6vw,80px);flex-wrap:wrap}
-.head p{max-width:40ch;color:var(--g)}
-.dark .head p{color:#b5b5b5}
-.fam{border-top:1px solid var(--b);display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:40px;padding:36px 0}
-.fam h3{font-size:1.9rem;font-weight:600;letter-spacing:-.04em;line-height:1}
-.fam h3+p{margin-top:12px;color:var(--g);max-width:30ch;font-size:.98rem}
-.list{display:flex;flex-direction:column}
-.m{position:relative;z-index:0;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--l);text-decoration:none;transition:padding .6s var(--e),color .5s var(--e),opacity 1s var(--e) calc(var(--n,0)*90ms + .2s),transform 1.2s var(--e) calc(var(--n,0)*90ms + .2s)}
-.m::before{content:"";position:absolute;inset:0 -16px;background:var(--b);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--e);z-index:-1}
-.m:hover{color:#fff}
-.m:hover::before{transform:scaleY(1);transform-origin:top}
-.m:hover small{color:#bbb}
-.m:last-child{border-bottom:0}
-.m:hover{padding-left:16px}
-.m strong{font-weight:500;font-size:1.08rem;letter-spacing:-.02em}
-.m small,.tag{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--g)}
-.m .ar{transition:transform .6s var(--e)}
-.m:hover .ar{transform:translate(4px,-4px)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #333}
-.stat{padding:40px 24px 0 0}
-.stat+.stat{padding-left:24px;border-left:1px solid #333}
-.stat b{display:block;font-size:clamp(3rem,8vw,7rem);font-weight:600;letter-spacing:-.06em;line-height:1}
-.stat span{display:block;margin-top:12px;color:#b5b5b5;max-width:24ch}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
-.about p{font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.45;letter-spacing:-.015em}
-.about p+p{margin-top:1.2em;color:var(--g)}
-.cta{text-align:left}
-.cta h2{max-width:11ch;margin-bottom:48px}
-footer{padding:28px 0 36px;border-top:1px solid #333;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.92rem;color:#b5b5b5}
-footer a{text-decoration:none}
-footer a:hover{color:#fff}
-
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.split .i{display:inline-block;transition:transform 1.2s var(--e) calc(var(--n) * 70ms)}
-.js .split:not(.in) .i{transform:translateY(112%) rotate(5deg)}
-.js .rv{transition:opacity 1.1s var(--e),transform 1.3s var(--e)}
-.js .rv:not(.in){opacity:0;transform:translateY(36px)}
-.js .fam:not(.in) .m{opacity:0;transform:translateX(-24px)}
-.fam{position:relative}
-.fam::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--b);transform-origin:left;transition:transform 1.4s var(--e)}
-.js .fam:not(.in)::before{transform:scaleX(0)}
-.fam{border-top:0}
-.pg{position:absolute;left:0;top:0;height:3px;width:100%;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
-.intro{display:none}
-.js .intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;pointer-events:none;animation:out 1s .95s var(--e) forwards}
-.intro img{width:min(34vw,150px);filter:invert(1);animation:pop 1s var(--e) both}
-@keyframes out{to{transform:translateY(-100%)}}
-@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-12deg)}to{opacity:1;transform:none}}
-.cur{display:none}
-.fine .cur{display:block;position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:200;transition:width .4s var(--e),height .4s var(--e),margin .4s var(--e)}
-.fine .cur.big{width:72px;height:72px;margin:-36px 0 0 -36px}
-.fine,.fine a{cursor:none}
-.stat b{font-variant-numeric:tabular-nums}
+.mark{justify-self:end;width:min(100%,520px);height:auto;overflow:visible;mix-blend-mode:multiply}
 .pi{transform-box:fill-box;transform-origin:center;animation:asm 1.5s calc(1.5s + var(--i)*90ms) var(--e) both}
 .pc{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--mx,0)*var(--z)*1px),calc(var(--my,0)*var(--z)*1px))}
 .ol{fill:none;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s calc(2.4s + var(--i)*90ms) var(--e) forwards}
 @keyframes asm{from{opacity:0;transform:translate(calc(var(--dx)*-1.4px),calc(var(--dy)*-1.4px)) rotate(calc(var(--dr)*-3deg))}to{opacity:1;transform:none}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.big{display:flex;justify-content:space-between;font-size:17.4vw;font-weight:600;letter-spacing:-.06em;line-height:.9;padding:.12em 0 .1em;margin-bottom:24px;user-select:none}
-.big .l{display:inline-block;transition:transform .7s var(--e);cursor:default}
+.hero-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;padding-top:24px;border-top:1px solid var(--b)}
+.hero-foot p{max-width:44ch;font-size:1.08rem}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:500;transition:background .5s var(--e),color .5s var(--e),transform .5s var(--e)}
+.btn:hover{background:var(--b);color:var(--w)}
+.dark .btn:hover{background:var(--w);color:var(--b)}
+.arw{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;flex:none;transition:transform .6s var(--e)}
+.btn:hover .arw,.m:hover .arw{transform:translate(3px,-3px)}
+.marquee{background:var(--b);color:var(--w);overflow:hidden;padding:clamp(20px,3vw,36px) 0;white-space:nowrap}
+.marquee div{display:inline-block;font-size:clamp(1.5rem,3.4vw,3rem);font-weight:600;letter-spacing:-.04em;will-change:transform}
+.marquee span{margin-right:.8em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(36px,5vw,70px);flex-wrap:wrap}
+.head p{max-width:40ch;color:var(--g)}
+.dark .head p{color:#b5b5b5}
+.m{position:relative;z-index:0;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid var(--l);text-decoration:none;transition:padding .6s var(--e),color .5s var(--e)}
+.m::before{content:"";position:absolute;inset:0 -16px;background:var(--b);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--e);z-index:-1}
+.m:hover{color:#fff;padding-left:16px}
+.m:hover::before{transform:scaleY(1);transform-origin:top}
+.m strong{font-weight:500;font-size:1.25rem;letter-spacing:-.02em}
+.m small{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--g)}
+.m:hover small{color:#bbb}
+.m .arw{width:1.3em;height:1.3em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #333}
+.stat{padding:36px 24px 0 0}
+.stat+.stat{padding-left:24px;border-left:1px solid #333}
+.stat b{display:block;font-size:clamp(2.8rem,7vw,6.4rem);font-weight:600;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:12px;color:#b5b5b5;max-width:26ch}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.about p{font-size:clamp(1.1rem,1.6vw,1.4rem);line-height:1.45;letter-spacing:-.015em}
+.about p+p{margin-top:1.2em;color:var(--g)}
+.vh{padding:clamp(60px,8vw,110px) 0 clamp(30px,4vw,50px)}
+.vh p{margin-top:24px;max-width:52ch;color:var(--g);font-size:1.1rem}
+.fam-t{display:flex;align-items:baseline;gap:20px;border-top:1px solid var(--b);padding:28px 0}
+.fam-t h2{font-size:clamp(2rem,4.4vw,4rem)}
+.fam-t p{color:var(--g);max-width:36ch}
+.fm{border:1px solid var(--l);border-radius:20px;padding:clamp(22px,3vw,40px);margin-bottom:22px}
+.fh h3{font-size:clamp(1.7rem,3vw,2.6rem)}
+.fh p{margin-top:12px;color:var(--g);max-width:56ch}
+.pnl{display:grid;gap:16px;justify-items:start}
+.pnl.sw>*{animation:sw .8s var(--e) both}
+.pnl.sw>*:nth-child(2){animation-delay:.05s}
+.pnl.sw>*:nth-child(3){animation-delay:.1s}
+.pnl.sw>*:nth-child(4){animation-delay:.15s}
+@keyframes sw{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pn{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.95rem,1.6vw,1.25rem);word-break:break-all}
+.pd{max-width:60ch}
+.ps{display:grid;grid-template-columns:repeat(4,1fr);width:100%;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.ps:empty{display:none}
+.ps div{padding:18px 18px 18px 0}
+.ps div+div{padding-left:18px;border-left:1px solid var(--l)}
+.ps b{display:block;font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.ps span{display:block;color:var(--g);font-size:.86rem;margin-top:4px}
+.js .rv{transition:opacity 1.1s var(--e),transform 1.3s var(--e)}
+.js .rv:not(.in){opacity:0;transform:translateY(36px)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .i{display:inline-block;transition:transform 1.2s var(--e) calc(var(--n) * 70ms)}
+.js .split:not(.in) .i{transform:translateY(112%) rotate(5deg)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr)}
+.cards .stat{padding-top:0}
+.cards .stat b{font-size:clamp(2.2rem,4.6vw,4.4rem)}
+.big{display:flex;justify-content:space-between;font-size:calc((100vw - var(--sw)) * .165);font-weight:600;letter-spacing:-.06em;line-height:.9;padding:.12em 0 .1em;margin-bottom:24px;user-select:none}
+.big .l{display:inline-block;transition:transform .7s var(--e)}
 .big .l:hover{transform:translateY(-.16em)}
 .big .l:hover+.l,.big .l:has(+.l:hover){transform:translateY(-.06em)}
-.arw{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none;transition:transform .6s var(--e)}
-.btn:hover .arw{transform:translate(3px,-3px)}
-.btn:hover .arw.dn{transform:translateY(4px)}
-.m .ar{display:flex}
-.m .arw{width:1.3em;height:1.3em}
-@media(max-width:820px){
-nav{gap:20px}
-.hero{grid-template-columns:1fr}
-.mark{justify-self:start;width:56%;order:-1}
+footer{padding:28px 0 36px;border-top:1px solid #333;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.92rem;color:#b5b5b5}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.intro{display:none}
+.js .intro{position:fixed;inset:0;z-index:300;background:#000;display:grid;place-items:center;pointer-events:none;animation:out 1s .95s var(--e) forwards}
+.intro img{width:min(34vw,150px);filter:invert(1);animation:pop 1s var(--e) both}
+@keyframes out{to{transform:translateY(-100%)}}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-12deg)}to{opacity:1;transform:none}}
+.cur{display:none}
+.fine .cur{display:block;position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:400;transition:width .4s var(--e),height .4s var(--e),margin .4s var(--e)}
+.fine .cur.big{width:72px;height:72px;margin:-36px 0 0 -36px}
+.fine,.fine a,.fine button{cursor:none}
+.pg{position:fixed;left:var(--sw);right:0;top:0;height:3px;background:#000;transform:scaleX(var(--p,0));transform-origin:left;z-index:55}
+.sub>div{overflow:hidden;position:relative;display:flex;flex-direction:column;margin:2px 0 10px 18px}
+.sub>div::before{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:1px;background:#2c2c2c}
+.sub a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px 9px 28px;border-radius:8px;text-decoration:none;font-size:.92rem;color:#8f8f8f;transition:color .3s,background .4s var(--e),padding .5s var(--e)}
+.sub a::before{content:"";position:absolute;left:1px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;border:1px solid #4a4a4a;transition:background .4s,border-color .4s,transform .5s var(--e)}
+.sub a:hover{color:#fff;background:#141414;padding-left:32px}
+.sub a.on{color:#fff}
+.sub a.on::before{background:#fff;border-color:#fff;transform:scale(1.3)}
+.sub small{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:#666}
+.fm-g{display:grid;grid-template-columns:minmax(230px,.8fr) 1.2fr;gap:clamp(24px,4vw,60px);margin-top:30px}
+.lst{display:flex;flex-direction:column;border-top:1px solid var(--l);align-self:start}
+.tb{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;border-bottom:1px solid var(--l);font-weight:500;text-align:left;transition:padding .5s var(--e),color .4s var(--e)}
+.tb::before{content:"";position:absolute;inset:0;background:var(--b);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--e);z-index:-1}
+.tb .arw{opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .6s var(--e)}
+.tb:hover{padding-left:10px}
+.tb.on{color:#fff;padding:16px 16px}
+.tb.on::before{transform:scaleY(1);transform-origin:top}
+.tb.on .arw{opacity:1;transform:none}
+.bs{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--b)}
+.leg{display:flex;gap:24px;flex-wrap:wrap;color:var(--g);font-size:.92rem;margin-bottom:clamp(30px,4vw,50px)}
+.leg span{display:flex;align-items:center;gap:8px}
+.k{width:14px;height:14px;border-radius:4px;background:#cfcfcf;display:inline-block}
+.k.wm{background:var(--b)}
+.bc{display:grid;gap:7px}
+.br{display:grid;grid-template-columns:minmax(150px,230px) 1fr 92px;align-items:center;gap:14px;font-size:.92rem}
+.br .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--g)}
+.br.wm .nm{color:var(--b);font-weight:600}
+.br .tr{height:24px;background:#f3f3f3;border-radius:6px;overflow:hidden}
+.br .tr i{display:block;height:100%;width:calc(var(--v)*1%);background:#cfcfcf;border-radius:6px;transition:width 1.5s var(--e) calc(var(--n)*55ms)}
+.br.wm .tr i{background:var(--b)}
+.js .bc:not(.in) .tr i{width:0}
+.br .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.hmw{overflow-x:auto;padding-bottom:6px}
+.hm{display:grid;grid-template-columns:minmax(170px,230px) repeat(8,minmax(64px,1fr));gap:3px;min-width:780px}
+.hm .h{font-size:.8rem;color:var(--g);padding:0 4px 8px;align-self:end}
+.hm .rn{display:flex;align-items:center;font-size:.9rem;color:var(--g);padding-right:10px;white-space:nowrap}
+.hm .rn.wm{color:var(--b);font-weight:600}
+.hm .c{height:38px;display:grid;place-items:center;border-radius:6px;font-size:.84rem;font-weight:500;font-variant-numeric:tabular-nums;transition:opacity .8s var(--e) calc(var(--n)*12ms),transform .8s var(--e) calc(var(--n)*12ms)}
+.js .hm:not(.in) .c{opacity:0;transform:scale(.7)}
+.grad{height:8px;border-radius:4px;background:linear-gradient(90deg,#f4f4f4,#080808);width:200px;margin-bottom:6px}
+.scale{display:flex;justify-content:space-between;width:200px;font-size:.78rem;color:var(--g);margin-bottom:24px}
+#burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none}
+#burger i{display:block;width:22px;height:2px;background:#fff;transition:transform .5s var(--e),opacity .3s}
+body.nav #burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.nav #burger i:nth-child(2){opacity:0}
+body.nav #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+:root{--sw:0px}
+#top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:#000;color:#fff;z-index:90}
+#top .logo{padding:0;font-size:1.1rem}
+#top .logo img{width:30px;height:30px}
+#sb{width:min(82vw,320px);transform:translateX(-100%);padding-top:80px;z-index:80}
+#sb .logo{display:none}
+body.nav #sb{transform:none}
+body.nav::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:75}
+main{margin-left:0;padding-top:64px}
+.pg{left:0;top:64px}
+.hero{grid-template-columns:1fr;min-height:auto;padding-top:30px}
+.mark{justify-self:start;width:62%;order:-1}
 .hero-foot{flex-direction:column;align-items:flex-start}
-.fam,.about{grid-template-columns:1fr}
-.fam{gap:20px}
+.about{grid-template-columns:1fr}
+.stats,.cards{grid-template-columns:1fr 1fr}
+.stat,.stat+.stat{padding:24px 12px 24px 0;border-left:0;border-bottom:1px solid #333}
 .m{grid-template-columns:1fr auto}
 .m small{display:none}
-.stats{grid-template-columns:1fr}
-.stat,.stat+.stat{padding:28px 0;border-left:0;border-bottom:1px solid #333}
+.ps{grid-template-columns:1fr 1fr}
+.ps div:nth-child(3){padding-left:0;border-left:0}
+.ps div:nth-child(n+3){border-top:1px solid var(--l)}
+.fam-t{flex-direction:column;gap:8px}
+.fm-g{grid-template-columns:1fr}
+.br{grid-template-columns:1fr 84px}
+.br .nm{grid-column:1/-1}
+.br .tr{grid-column:1}
+.big{font-size:calc(100vw * .165)}
+[id]{scroll-margin-top:80px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -134,121 +215,98 @@ nav{gap:20px}
 <body>
 <div class="intro"><img src="wikimind.png" alt=""></div>
 <div class="cur"></div>
-<header>
 <div class="pg"></div>
-<div class="wrap bar">
-<a class="logo" href="#top"><img src="wikimind.png" alt="">WikiMind</a>
+<div id="top"><button id="burger" aria-label="Menu"><i></i><i></i><i></i></button><a class="logo" href="#accueil"><img src="wikimind.png" alt="">WikiMind</a></div>
+<aside id="sb">
+<a class="logo" href="#accueil"><img src="wikimind.png" alt="">WikiMind</a>
 <nav>
-<a href="#modeles">Modèles</a>
-<a href="#apropos">À propos</a>
-<a href="https://huggingface.co/Tom09S">Hugging Face</a>
+<a class="it" href="#accueil">Accueil</a>
+<div class="grp"><button class="it hd" aria-expanded="false">Modèles <svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub"><div><a href="#modeles"><span>Toutes les familles</span><small>3</small></a><a href="#m-100m"><span>WikiMind 4 100M</span><small>9</small></a><a href="#m-5b"><span>WikiMind 4 5B E2B</span><small>4</small></a><a href="#m-moe"><span>MoE 3B A0.9B</span><small>4</small></a></div></div></div>
+<div class="grp"><button class="it hd" aria-expanded="false">Benchmarks <svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub"><div><a href="#benchmarks"><span>Points forts</span></a><a href="#b-score"><span>Score global</span></a><a href="#b-vitesse"><span>Vitesse</span></a><a href="#b-ram"><span>Mémoire (RAM)</span></a><a href="#b-cat"><span>Catégories</span></a></div></div></div>
 </nav>
-</div>
-</header>
+<div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener">Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener">GitHub <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
+</aside>
 
-<main id="top">
+<main>
+<div class="view" id="accueil">
 <div class="wrap hero">
 <h1><span><b>Des modèles</b></span><span><b>ouverts,</b></span><span><b>petits et vifs.</b></span></h1>
 <svg class="mark" viewBox="30 60 640 590" role="img" aria-label="Logo WikiMind"><defs><pattern id="hd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".28" stroke-width="1.1"/></pattern><pattern id="hl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".26" stroke-width="1"/></pattern><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g filter="url(#rough)"><g class="pi" style="--dx:-150;--dy:-110;--dr:-12;--z:26;--i:0"><g class="pc"><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="#000"/><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="url(#hd)"/><path class="ol" d="M46 187 L221 78 L221 262 L55 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:-60;--dy:-150;--dr:9;--z:40;--i:1"><g class="pc"><path d="M55 355 L221 262 L342 355 Z" fill="#b9b9b9"/><path d="M55 355 L221 262 L342 355 Z" fill="url(#hl)"/><path class="ol" d="M55 355 L221 262 L342 355 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-120;--dy:110;--dr:10;--z:32;--i:2"><g class="pc"><path d="M55 355 L342 355 L221 447 Z" fill="#111"/><path d="M55 355 L342 355 L221 447 Z" fill="url(#hd)"/><path class="ol" d="M55 355 L342 355 L221 447 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:110;--dy:-120;--dr:-9;--z:36;--i:3"><g class="pc"><path d="M481 262 L362 355 L645 355 Z" fill="#111"/><path d="M481 262 L362 355 L645 355 Z" fill="url(#hd)"/><path class="ol" d="M481 262 L362 355 L645 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:70;--dr:12;--z:44;--i:4"><g class="pc"><path d="M362 355 L645 355 L490 449 Z" fill="#b9b9b9"/><path d="M362 355 L645 355 L490 449 Z" fill="url(#hl)"/><path class="ol" d="M362 355 L645 355 L490 449 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:150;--dy:150;--dr:-10;--z:28;--i:5"><g class="pc"><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="#000"/><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="url(#hd)"/><path class="ol" d="M484 450 L657 355 L657 542 L483 635 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:-150;--dr:18;--z:56;--i:6"><g class="pc"><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="#5a5a5a"/><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="url(#hl)"/><path class="ol" d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-170;--dy:140;--dr:-18;--z:60;--i:7"><g class="pc"><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="#5a5a5a"/><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="url(#hl)"/><path class="ol" d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" pathLength="1" stroke="#444"/></g></g></g></svg>
 <div class="hero-foot">
 <p>WikiMind conçoit et publie des modèles de langage open source, pensés pour le français et pour tourner là où on en a besoin, jusque sur un simple ordinateur.</p>
-<a class="btn" href="#modeles">Voir les modèles <svg class="arw dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+<a class="btn" href="#modeles">Voir les modèles <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
 </div>
 </div>
-
 <div class="marquee" aria-hidden="true"><div>
 <span>Open source</span><span>Français</span><span>Efficacité</span><span>GGUF</span><span>Hugging Face</span><span>Architectures sobres</span>
 <span>Open source</span><span>Français</span><span>Efficacité</span><span>GGUF</span><span>Hugging Face</span><span>Architectures sobres</span>
 </div></div>
-
-<section id="modeles">
-<div class="wrap">
-<div class="head">
-<h2>Les modèles</h2>
-<p>Une sélection de ce qui est publié sur Hugging Face. Chaque lien mène directement à la fiche du modèle.</p>
-</div>
-
-<div class="fam">
-<div><h3>Chat</h3><p>Modèles de conversation de 100 millions de paramètres.</p></div>
-<div class="list">
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-chat-rag-4k"><strong>wikimind-4-100M-chat-rag-4k</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft2-4k"><strong>wikimind-4-100M-chat-sft2-4k</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft1"><strong>wikimind-4-100M-chat-sft1</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-</div>
-</div>
-
-<div class="fam">
-<div><h3>Complétion</h3><p>Entraînés de zéro, avec une version GGUF prête à l'emploi.</p></div>
-<div class="list">
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion-GGUF"><strong>wikimind-4-100M-completion-GGUF</strong><small>0,1B &middot; 1,76k téléchargements</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion"><strong>wikimind-4-100M-completion</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v3"><strong>wikimind-4-100M-completion-v3</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v2"><strong>wikimind-4-100M-completion-v2</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-</div>
-</div>
-
-<div class="fam">
-<div><h3>Engram</h3><p>Recherches sur de nouvelles architectures efficaces.</p></div>
-<div class="list">
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v6"><strong>wikimind-4-100M-engram-v6</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v5"><strong>wikimind-4-100M-engram-v5</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-</div>
-</div>
-
-<div class="fam">
-<div><h3>Maths</h3><p>Un modèle de 5B spécialisé, en GGUF.</p></div>
-<div class="list">
-<a class="m" href="https://huggingface.co/Tom09S/WikiMind-4-5B-E2B-Math-GGUF"><strong>WikiMind-4-5B-E2B-Math-GGUF</strong><small>5B &middot; 3,37k téléchargements</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
-</div>
-</div>
-
-<div style="border-top:1px solid var(--b);padding-top:32px">
-<a class="btn" href="https://huggingface.co/Tom09S/models">Tous les modèles (27) <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
-</div>
-</div>
-</section>
-
-<section class="dark">
-<div class="wrap">
-<div class="head">
-<h2>En chiffres</h2>
-<p>Un laboratoire à taille humaine, qui publie en continu.</p>
-</div>
+<section><div class="wrap">
+<div class="head"><h2>Trois familles</h2><p>Chaque famille regroupe ses variantes et ses checkpoints au même endroit.</p></div>
+<a class="m" href="#m-100m"><strong>WikiMind 4 100M : chat, complétion, engram</strong><small>100M</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="#m-5b"><strong>WikiMind 4 5B E2B : small, Coder, Math</strong><small>5B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="#m-moe"><strong>WikiMind MoE : un mélange d’experts</strong><small>3B A0.9B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="head"><h2>En chiffres</h2><p>Mesurés sur notre banc de benchmarks, face aux modèles du moment.</p></div>
 <div class="stats">
-<div class="stat"><b data-to="27">27</b><span>modèles publiés sur Hugging Face</span></div>
-<div class="stat"><b data-to="100" data-suf="M">100M</b><span>paramètres pour les plus compacts</span></div>
-<div class="stat"><b data-to="100" data-suf="%">100%</b><span>open source et téléchargeable</span></div>
+<div class="stat rv"><b data-to="97" data-suf=" %">97 %</b><span>de réussite globale pour wikimind-4-5B-E2B-small, 3e du classement</span></div>
+<div class="stat rv"><b data-to="412">412</b><span>jetons par seconde en lecture du prompt, 1er du classement</span></div>
+<div class="stat rv"><b data-to="27">27</b><span>modèles publiés sur Hugging Face</span></div>
 </div>
-</div>
-</section>
-
-<section id="apropos">
-<div class="wrap about">
+<div style="margin-top:48px"><a class="btn" href="#benchmarks">Voir les benchmarks <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
+</div></section>
+<section><div class="wrap about">
 <h2>Qualité et vitesse, sans compromis inutile.</h2>
-<div>
-<p>WikiMind explore de nouvelles architectures efficaces pour trouver le bon équilibre entre qualité et rapidité. L'objectif : des modèles que l'on peut vraiment exécuter chez soi.</p>
-<p>Tout est développé et publié par Tom, de l'entraînement à la quantification, avec une attention particulière portée à la langue française.</p>
+<div class="rv">
+<p>WikiMind explore de nouvelles architectures efficaces pour trouver le bon équilibre entre qualité et rapidité. L’objectif : des modèles que l’on peut vraiment exécuter chez soi.</p>
+<p>Tout est développé et publié par Tom, de l’entraînement à la quantification, avec une attention particulière portée à la langue française.</p>
+</div></div></section>
 </div>
-</div>
-</section>
 
-<section class="dark cta">
+<div class="view" id="modeles">
 <div class="wrap">
-<h2>Essayez-les maintenant.</h2>
-<a class="btn" href="https://huggingface.co/Tom09S">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+<div class="vh"><h1>Modèles</h1><p>Les modèles d’une même famille sont des checkpoints ou des variantes d’une même base. Choisis une variante pour voir sa fiche et ses mesures.</p></div>
+<div id="m-100m"><div class="fam-t"><h2>WikiMind 4 100M</h2><p>Entraîné de zéro, 100 millions de paramètres.</p></div>
+<article class="fm rv"><div class="fh"><h3>Chat</h3><p>Un même modèle de 100 millions de paramètres, publié à différents checkpoints de fine-tuning.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-chat-sft1" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft1" data-d="Premier checkpoint du fine-tuning de conversation." data-s=""><span>sft1</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-100M-chat-sft2-4k" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft2-4k" data-d="Deuxième checkpoint, avec un contexte de 4k tokens." data-s=""><span>sft2-4k</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-chat-rag-4k" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-chat-rag-4k" data-d="Checkpoint orienté RAG, avec un contexte de 4k tokens." data-s=""><span>rag-4k</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
+<article class="fm rv"><div class="fh"><h3>Complétion</h3><p>Le même modèle de 100 millions de paramètres entraîné de zéro, à différents checkpoints, avec une version GGUF.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-completion-v2" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v2" data-d="Deuxième checkpoint du modèle de complétion." data-s=""><span>v2</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-100M-completion-v3" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v3" data-d="Troisième checkpoint du modèle de complétion." data-s=""><span>v3</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-100M-completion" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion" data-d="Version courante du modèle de complétion." data-s=""><span>courant</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-completion-GGUF" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-completion-GGUF" data-d="Version quantifiée au format GGUF, prête pour llama.cpp. Plus de 1,7k téléchargements." data-s=""><span>GGUF</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article>
+<article class="fm rv"><div class="fh"><h3>Engram</h3><p>Recherches autour d’une architecture alternative, sur la même base de 100 millions de paramètres.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-4-100M-engram-v5" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v5" data-d="Cinquième itération de l’expérience engram." data-s=""><span>v5</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-4-100M-engram-v6" data-u="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v6" data-d="Sixième itération de l’expérience engram." data-s=""><span>v6</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article></div>
+<div id="m-5b" style="margin-top:60px"><div class="fam-t"><h2>WikiMind 4 5B E2B</h2><p>Cinq milliards de paramètres, en Q4_K_M.</p></div><article class="fm rv"><div class="fh"><h3>WikiMind 4 5B E2B</h3><p>La famille de 5B paramètres, quantifiée en Q4_K_M. Mesures issues de nos benchmarks.</p></div><div class="fm-g"><div class="lst"><button class="tb on" data-n="wikimind-4-5B-E2B-small" data-u="https://huggingface.co/Tom09S/models" data-d="Le modèle généraliste. Troisième du classement global." data-s="Score global|97 %;Génération|20,2 tok/s;Lecture du prompt|404 tok/s;RAM au pic|3,0 Go"><span>small</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-4-5B-E2B-small (speed)" data-u="https://huggingface.co/Tom09S/models" data-d="Variante optimisée pour la vitesse. Première en lecture du prompt." data-s="Score global|96 %;Génération|20,4 tok/s;Lecture du prompt|412 tok/s;RAM au pic|3,2 Go"><span>small speed</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="WikiMind-4-5B-E2B-Coder" data-u="https://huggingface.co/Tom09S/models" data-d="Spécialisé dans le code, avec la RAM la plus basse de la famille." data-s="Score global|93 %;Génération|21,4 tok/s;Lecture du prompt|398 tok/s;RAM au pic|2,9 Go"><span>Coder</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="WikiMind-4-5B-E2B-Math-GGUF" data-u="https://huggingface.co/Tom09S/WikiMind-4-5B-E2B-Math-GGUF" data-d="Spécialisé en mathématiques. Plus de 3,3k téléchargements." data-s="Score global|85 %;Génération|19,8 tok/s;Lecture du prompt|340 tok/s;RAM au pic|2,9 Go"><span>Math</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article></div>
+<div id="m-moe" style="margin-top:60px"><div class="fam-t"><h2>WikiMind MoE</h2><p>Un mélange d’experts, 0,9B actifs.</p></div><article class="fm rv"><div class="fh"><h3>WikiMind MoE 3B A0.9B</h3><p>Un mélange d’experts de 3B paramètres dont 0,9B actifs. Quatre étapes, du modèle de base à la version v2.</p></div><div class="fm-g"><div class="lst"><button class="tb" data-n="wikimind-moe-3B-A0.9B" data-u="https://huggingface.co/Tom09S/models" data-d="Le modèle de base, avant fine-tuning d’instructions." data-s="Score global|24 %;Génération|39,0 tok/s;Lecture du prompt|186 tok/s;RAM au pic|10,4 Go"><span>base</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-moe-3B-A0.9B-instruct" data-u="https://huggingface.co/Tom09S/models" data-d="Première version fine-tunée sur les instructions." data-s="Score global|54 %;Génération|50,5 tok/s;Lecture du prompt|199 tok/s;RAM au pic|6,4 Go"><span>instruct</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb on" data-n="wikimind-moe-3B-A0.9B-instruct-v2" data-u="https://huggingface.co/Tom09S/models" data-d="Deuxième version, la plus rapide de la famille." data-s="Score global|63 %;Génération|51,9 tok/s;Lecture du prompt|216 tok/s;RAM au pic|6,4 Go"><span>v2 Q4</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button><button class="tb" data-n="wikimind-moe-3B-A0.9B-instruct-v2 (Q8_0)" data-u="https://huggingface.co/Tom09S/models" data-d="La v2 en Q8_0, plus précise mais plus lente." data-s="Score global|66 %;Génération|34,1 tok/s;Lecture du prompt|144 tok/s;RAM au pic|6,3 Go"><span>v2 Q8</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></button></div><div class="pnl"><div class="pn"></div><p class="pd"></p><div class="ps"></div><a class="btn pl" href="#" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div></div></article></div>
+<div style="padding:30px 0 clamp(60px,8vw,110px)"><a class="btn" href="https://huggingface.co/Tom09S/models" target="_blank" rel="noopener">Tous les modèles (27) <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
 </div>
-<div class="wrap" style="margin-top:clamp(60px,8vw,110px)">
+</div>
+
+<div class="view" id="benchmarks">
+<div class="wrap">
+<div class="vh"><h1>Benchmarks</h1><p>Notre banc compare les modèles quantifiés en Q4_K_M sur la qualité, la vitesse et la mémoire. Voici ce que WikiMind y obtient.</p></div>
+<div class="dark" style="padding:clamp(24px,4vw,50px);border-radius:24px;margin-bottom:clamp(40px,6vw,80px)">
+<div class="cards">
+<div class="stat rv"><b data-to="97" data-suf=" %">97 %</b><span>score global, 3e place derrière deux modèles Gemma 4 plus gros</span></div>
+<div class="stat rv"><b data-to="412">412</b><span>tok/s en lecture du prompt : les 3 premières places sont des WikiMind</span></div>
+<div class="stat rv"><b>3,0 Go</b><span>de RAM au pic pour small, contre près de 19 Go pour les plus gros</span></div>
+<div class="stat rv"><b data-to="20" data-suf=" tok/s">20 tok/s</b><span>en génération, au-delà du seuil de confort de 10 tok/s</span></div>
+</div></div>
+<div class="leg"><span><i class="k wm"></i>WikiMind</span><span><i class="k"></i>Autres modèles</span><span>Sélection issue du banc complet, modèles en Q4_K_M sauf mention</span></div>
+<div class="bs" id="b-score"><div class="head"><h2>Score global</h2><p>Réussite aux tests, en pourcentage. Plus c’est haut, mieux c’est.</p></div><div class="bc" data-k="1" data-max="100" data-u=" %" data-d="0"></div></div>
+<div class="bs" id="b-vitesse"><div class="head"><h2>Vitesse de génération</h2><p>Jetons par seconde. Plus c’est haut, plus la réponse arrive vite.</p></div><div class="bc" data-k="2" data-max="80" data-u=" tok/s" data-d="1"></div></div>
+<div class="bs" id="b-ram"><div class="head"><h2>RAM au pic</h2><p>Mémoire utilisée, en Go. Plus c’est bas, mieux c’est.</p></div><div class="bc" data-k="3" data-max="20" data-u=" Go" data-d="1" data-asc="1"></div></div>
+<div class="bs" id="b-cat"><div class="head"><h2>Score par catégorie</h2><p>Du plus clair au plus foncé : 0 à 100 % de réussite dans chaque catégorie.</p></div><div class="grad"></div><div class="scale"><span>0</span><span>100</span></div><div class="hmw"><div class="hm"></div></div></div>
+<div style="height:clamp(60px,8vw,110px)"></div>
+</div>
+</div>
+
+<div class="dark" style="padding-top:clamp(60px,8vw,110px)">
+<div class="wrap">
 <div class="big" role="img" aria-label="WIKIMIND"><span class="l" aria-hidden="true">W</span><span class="l" aria-hidden="true">I</span><span class="l" aria-hidden="true">K</span><span class="l" aria-hidden="true">I</span><span class="l" aria-hidden="true">M</span><span class="l" aria-hidden="true">I</span><span class="l" aria-hidden="true">N</span><span class="l" aria-hidden="true">D</span></div>
-<footer>
-<span>WikiMind</span>
-<span><a href="https://huggingface.co/Tom09S">Hugging Face</a> &nbsp; <a href="https://github.com/chpalitom09-bot">GitHub</a></span>
-</footer>
+<footer><span>WikiMind</span><span><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener">Hugging Face</a> &nbsp; <a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener">GitHub</a></span></footer>
 </div>
-</section>
+</div>
 </main>
+
 <script>
 (function(){
-var d=document,r=d.documentElement;
+var d=document,r=d.documentElement,B=d.body;
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce;
 if(fine)r.classList.add("fine");
@@ -259,14 +317,7 @@ h.setAttribute("aria-label",t.join(" "));
 h.innerHTML=t.map(function(w,i){return '<span class="w" aria-hidden="true"><span class="i" style="--n:'+i+'">'+w+"</span></span>"}).join(" ");
 h.classList.add("split");
 });
-d.querySelectorAll(".fam .list").forEach(function(l){
-l.querySelectorAll(".m").forEach(function(m,i){m.style.setProperty("--n",i)});
-});
-d.querySelectorAll(".head p,.about>div,.stat,.cta .btn,.fam,#modeles .btn").forEach(function(e){
-if(!e.classList.contains("fam")&&e.closest(".hero"))return;
-e.classList.add("rv");
-});
-d.querySelectorAll(".stat").forEach(function(e,i){e.style.transitionDelay=i*120+"ms"});
+d.querySelectorAll(".head p,.m,.about>div,.fam-t").forEach(function(e){e.classList.add("rv")});
 
 function count(el){
 var to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now(),dur=1900;
@@ -283,29 +334,99 @@ e.target.classList.add("in");
 e.target.querySelectorAll("[data-to]").forEach(count);
 io.unobserve(e.target);
 });
-},{threshold:.18});
+},{threshold:.15});
 d.querySelectorAll(".split,.rv").forEach(function(e){io.observe(e)});
 
-var mq=d.querySelector(".marquee div"),half=0,x=0,vel=0,dir=-1,last=scrollY,sy=0;
-var mark=d.querySelector(".mark"),mx=0,my=0,tmx=0,tmy=0,ts=0,cs=0;
-var cur=d.querySelector(".cur"),cx=0,cy=0,tx=0,ty=0;
+d.querySelectorAll(".fm").forEach(function(f){
+var bs=f.querySelectorAll(".tb"),p=f.querySelector(".pnl");
+function set(b){
+bs.forEach(function(x){x.classList.toggle("on",x===b)});
+p.querySelector(".pn").textContent=b.dataset.n;
+p.querySelector(".pd").textContent=b.dataset.d;
+p.querySelector(".pl").href=b.dataset.u;
+p.querySelector(".ps").innerHTML=(b.dataset.s||"").split(";").filter(Boolean).map(function(x){var a=x.split("|");return "<div><b>"+a[1]+"</b><span>"+a[0]+"</span></div>"}).join("");
+p.classList.remove("sw");void p.offsetWidth;p.classList.add("sw");
+}
+bs.forEach(function(b){b.addEventListener("click",function(){set(b)})});
+set(f.querySelector(".tb.on"));
+});
+
+var M=[["WikiMind 5B small",97,20.2,3.0,[100,100,93,92,100,100,100,92]],["WikiMind 5B small speed",96,20.4,3.2,[100,100,93,83,100,100,100,92]],["WikiMind 5B Coder",93,21.4,2.9,[100,83,93,83,92,93,100,100]],["WikiMind 5B Math",85,19.8,2.9,[93,58,93,83,92,64,100,100]],["WikiMind MoE v2 Q8",66,34.1,6.3,[57,17,79,42,92,79,100,67]],["WikiMind MoE v2 Q4",63,51.9,6.4,[71,0,71,50,92,64,100,58]],["WikiMind MoE instruct",54,50.5,6.4,[57,8,50,17,75,71,100,58]],["WikiMind MoE base",24,39.0,10.4,[71,8,0,0,0,64,40,0]],["gemma-4-12b",99,4.7,15.5,[100,100,100,100,100,100,100,92]],["gemma-4-26B-A4B",98,11.7,17.6,[100,100,100,100,100,100,100,83]],["Mistral-Small-24B",96,2.5,18.1,[100,92,100,83,100,100,90,100]],["gemma-4-E4B",95,11.2,6.5,[100,100,93,92,92,93,100,92]],["gpt-oss-20b",94,14.7,18.5,[100,100,86,100,92,93,100,83]],["Qwen3.5-4B",93,10.2,12.4,[100,92,93,92,100,79,90,100]],["gemma-4-E2B",93,18.9,2.9,[100,92,93,83,100,86,100,92]],["Qwen3-8B",91,7.4,12.0,[100,83,100,67,83,93,100,100]],["Phi-4-mini",77,12.7,6.7,[86,75,100,50,92,64,100,50]],["SmolLM2-360M",14,79.1,1.7,[7,8,0,8,8,36,40,8]]];
+function isWm(n){return n.indexOf("WikiMind")===0}
+d.querySelectorAll(".bc").forEach(function(el){
+var k=+el.dataset.k,mx=+el.dataset.max,u=el.dataset.u,dec=+el.dataset.d,asc=el.dataset.asc;
+var rows=M.slice().sort(function(a,b){return asc?a[k]-b[k]:b[k]-a[k]});
+el.innerHTML=rows.map(function(m,i){
+var v=m[k],txt=(dec?v.toFixed(dec).replace(".",","):v)+u;
+return '<div class="br'+(isWm(m[0])?" wm":"")+'" style="--n:'+i+'"><span class="nm" title="'+m[0]+'">'+m[0]+'</span><span class="tr"><i style="--v:'+(v/mx*100)+'"></i></span><span class="vl">'+txt+"</span></div>";
+}).join("");
+io.observe(el);
+});
+var hm=d.querySelector(".hm"),CN=["Maths","Logique","Culture","Consignes","Français","Code","Contexte long","Rédaction"];
+var hh='<span></span>'+CN.map(function(c){return '<span class="h">'+c+"</span>"}).join("");
+M.slice().sort(function(a,b){return b[1]-a[1]}).forEach(function(m,r){
+hh+='<span class="rn'+(isWm(m[0])?" wm":"")+'">'+m[0]+"</span>"+m[4].map(function(v,c){
+var g=Math.round(244-236*v/100);
+return '<span class="c" style="--n:'+(r*8+c)+";background:rgb("+g+","+g+","+g+");color:"+(v>=45?"#fff":"#000")+'">'+v+"</span>";
+}).join("");
+});
+hm.innerHTML=hh;io.observe(hm);
+
+var views=[].slice.call(d.querySelectorAll(".view")),links=[].slice.call(d.querySelectorAll("#sb a[href^='#']")),grps=[].slice.call(d.querySelectorAll(".grp")),cur=null,mq=d.querySelector(".marquee div"),half=0;
 function size(){half=mq.scrollWidth/2}
-size();addEventListener("resize",size);
-addEventListener("load",size);
+function route(){
+var id=decodeURIComponent(location.hash.slice(1))||"accueil";
+var el=d.getElementById(id);if(!el)el=d.getElementById("accueil");
+var v=el.classList.contains("view")?el:el.closest(".view");
+if(v!==cur){
+views.forEach(function(x){x.classList.toggle("on",x===v)});
+scrollTo(0,0);cur=v;
+setTimeout(size,60);
+}
+links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+el.id)});
+grps.forEach(function(g){
+if(g.querySelector("a.on")){g.classList.add("open");g.querySelector(".hd").setAttribute("aria-expanded","true")}
+});
+if(el!==v)setTimeout(function(){el.scrollIntoView({behavior:"smooth"})},120);
+B.classList.remove("nav");
+}
+grps.forEach(function(g){
+g.querySelector(".hd").addEventListener("click",function(){
+var o=g.classList.toggle("open");this.setAttribute("aria-expanded",o)
+});
+});
+d.getElementById("burger").addEventListener("click",function(){B.classList.toggle("nav")});
+B.addEventListener("click",function(e){if(B.classList.contains("nav")&&!e.target.closest("#sb")&&!e.target.closest("#burger"))B.classList.remove("nav")});
+addEventListener("hashchange",route);
+route();
+addEventListener("resize",size);
+
+var spy=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(!e.isIntersecting)return;
+links.forEach(function(a){if(a.closest(".sub"))a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)});
+var g=e.target.closest(".view")&&d.querySelector('.sub a[href="#'+e.target.id+'"]');
+if(g){var p=g.closest(".grp");p.classList.add("open");p.querySelector(".hd").setAttribute("aria-expanded","true")}
+});
+},{rootMargin:"-25% 0px -65% 0px"});
+["m-100m","m-5b","m-moe","b-score","b-vitesse","b-ram","b-cat"].forEach(function(i){spy.observe(d.getElementById(i))});
+
+var x=0,vel=0,dir=-1,last=scrollY;
+var mark=d.querySelector(".mark"),mx=0,my=0,tmx=0,tmy=0;
+var cu=d.querySelector(".cur"),cx=0,cy=0,tx=0,ty=0;
 addEventListener("mousemove",function(e){
 tx=e.clientX;ty=e.clientY;
 tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;
 });
 if(fine){
-d.querySelectorAll("a,.btn").forEach(function(a){
-a.addEventListener("mouseenter",function(){cur.classList.add("big")});
-a.addEventListener("mouseleave",function(){cur.classList.remove("big")});
+d.querySelectorAll("a,.btn,.tb,.hd").forEach(function(a){
+a.addEventListener("mouseenter",function(){cu.classList.add("big")});
+a.addEventListener("mouseleave",function(){cu.classList.remove("big")});
 });
-d.querySelectorAll(".btn").forEach(function(b){
+d.querySelectorAll(".hero .btn,.dark .btn").forEach(function(b){
 b.addEventListener("mousemove",function(e){
 var q=b.getBoundingClientRect();
-var dx=e.clientX-(q.left+q.width/2),dy=e.clientY-(q.top+q.height/2);
-b.style.transform="translate("+dx*.28+"px,"+dy*.4+"px)";
+b.style.transform="translate("+(e.clientX-(q.left+q.width/2))*.28+"px,"+(e.clientY-(q.top+q.height/2))*.4+"px)";
 });
 b.addEventListener("mouseleave",function(){b.style.transform=""});
 });
@@ -316,14 +437,11 @@ if(dv!==0)dir=dv>0?-1:1;
 vel+=(Math.min(Math.abs(dv),60)*.35-vel)*.08;
 x+=dir*(.7+vel);
 if(half){if(x<=-half)x+=half;if(x>0)x-=half;mq.style.transform="translate3d("+x+"px,0,0)"}
-var max=d.documentElement.scrollHeight-innerHeight;
+var max=r.scrollHeight-innerHeight;
 r.style.setProperty("--p",max>0?y/max:0);
-ts=Math.min(y/innerHeight,1);cs+=(ts-cs)*.1;
 mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
-mark.style.setProperty("--s",cs);
-mark.style.setProperty("--mx",fine?mx:0);
-mark.style.setProperty("--my",fine?my:0);
-if(fine){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform="translate3d("+cx+"px,"+cy+"px,0)"}
+if(mark){mark.style.setProperty("--mx",fine?mx:0);mark.style.setProperty("--my",fine?my:0)}
+if(fine){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cu.style.transform="translate3d("+cx+"px,"+cy+"px,0)"}
 requestAnimationFrame(tick);
 }
 if(!reduce)requestAnimationFrame(tick);
