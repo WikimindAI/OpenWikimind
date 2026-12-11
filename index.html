@@ -6,6 +6,12 @@
 <title>WikiMind - Modèles d’IA open source</title>
 <meta name="description" content="WikiMind publie des modèles de langage ouverts, compacts et efficaces, entraînés en français, avec leurs benchmarks complets.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%2730%2060%20640%20590%27%3E%3Cpath%20d%3D%27M46%20187L221%2078V262L55%20355Z%27/%3E%3Cpath%20fill-opacity%3D%27.3%27%20d%3D%27M55%20355L221%20262L342%20355Z%27/%3E%3Cpath%20d%3D%27M55%20355H342L221%20447Z%27/%3E%3Cpath%20d%3D%27M481%20262L362%20355H645Z%27/%3E%3Cpath%20fill-opacity%3D%27.3%27%20d%3D%27M362%20355H645L490%20449Z%27/%3E%3Cpath%20d%3D%27M484%20450L657%20355V542L483%20635Z%27/%3E%3Cpath%20fill-opacity%3D%27.65%27%20d%3D%27M482%2085C545%2085%20588%20115%20588%20152C588%20190%20545%20222%20482%20222Z%27/%3E%3Cpath%20fill-opacity%3D%27.65%27%20d%3D%27M222%20490C160%20490%20115%20520%20115%20560C115%20600%20160%20632%20222%20632Z%27/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WikiMind">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -243,6 +249,9 @@ body.nav #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .sp{border:0;height:1px;background:var(--l);margin:10px 12px}
 .vh h1{font-size:clamp(2.4rem,6.4vw,6.4rem)}
 .nx{margin:clamp(50px,7vw,100px) 0 clamp(60px,8vw,110px);border-top:1px solid var(--b)}
+#inst{display:flex;align-items:center;width:100%;margin-top:4px;padding:8px 12px;border-radius:9px;color:#000;background:#f3f3f3;font-size:.9rem;font-weight:500;text-align:left;transition:background .25s,color .25s}
+#inst:hover{background:#000;color:#fff}
+#inst[hidden]{display:none}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -295,7 +304,7 @@ main{margin-left:0;padding-top:64px}
 <hr class="sp">
 <a class="it" href="#b-score">Score global</a><a class="it" href="#b-vitesse">Vitesse</a><a class="it" href="#b-ram">Mémoire (RAM)</a><a class="it" href="#b-cat">Catégories</a>
 </nav>
-<div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="huggingfacelogo.png" alt="" onerror="this.parentNode.remove()"></i>Hugging Face</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="githublogo.png" alt="" onerror="this.parentNode.remove()"></i>GitHub</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
+<div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="huggingfacelogo.png" alt="" onerror="this.parentNode.remove()"></i>Hugging Face</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="githublogo.png" alt="" onerror="this.parentNode.remove()"></i>GitHub</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><button id="inst" hidden>Installer l’application</button></div>
 </aside>
 
 <main>
@@ -579,6 +588,15 @@ sc.forEach(function(c,i){c.style.transform="scale("+(1-ps[i]*.06)+")";dims[i].st
 requestAnimationFrame(tick);
 }
 if(!reduce)requestAnimationFrame(tick);
+})();
+</script>
+<script>
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+(function(){
+var ev=null,b=document.getElementById("inst");
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true})});
+addEventListener("appinstalled",function(){b.hidden=true});
 })();
 </script>
 </body>
