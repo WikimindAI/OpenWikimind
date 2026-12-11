@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WikiMind - Modèles d'IA open source</title>
+<meta name="description" content="WikiMind publie des modèles de langage ouverts, compacts et efficaces, entraînés en français et disponibles sur Hugging Face.">
+<link rel="icon" href="wikimind.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--w:#fff;--b:#000;--g:#8a8a8a;--l:#e6e6e6;--e:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Geist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--w);color:var(--b);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
+.dark{background:var(--b);color:var(--w)}
+h1,h2{font-weight:600;letter-spacing:-.055em;line-height:.92}
+h1{font-size:clamp(3rem,10vw,9.5rem)}
+h2{font-size:clamp(2.2rem,6vw,5.4rem)}
+section{padding:clamp(80px,11vw,150px) 0}
+header{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+.bar a{pointer-events:auto;text-decoration:none;font-weight:600}
+.logo{display:flex;align-items:center;gap:12px;letter-spacing:-.03em;font-size:1.2rem}
+.logo img{width:34px;height:34px;object-fit:contain;filter:invert(1)}
+nav{display:flex;gap:34px}
+nav a{font-weight:500;font-size:.96rem;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--e)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:40px;padding:130px 0 40px}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 b{display:block;font-weight:inherit;animation:up 1.2s var(--e) both}
+.hero h1 span:nth-child(1) b{animation-delay:1.15s}
+.hero h1 span:nth-child(2) b{animation-delay:1.27s}
+.hero h1 span:nth-child(3) b{animation-delay:1.39s}
+@keyframes up{from{transform:translateY(112%) rotate(4deg)}to{transform:none}}
+.mark{justify-self:end;width:min(100%,540px);height:auto;overflow:visible;mix-blend-mode:multiply}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;padding-top:24px;border-top:1px solid var(--b)}
+.hero-foot p{max-width:44ch;font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:500;transition:background .5s var(--e),color .5s var(--e),transform .5s var(--e)}
+.btn:hover{background:var(--b);color:var(--w)}
+.dark .btn:hover{background:var(--w);color:var(--b)}
+.marquee{background:var(--b);color:var(--w);overflow:hidden;padding:clamp(22px,3.5vw,40px) 0;white-space:nowrap}
+.marquee div{display:inline-block;font-size:clamp(1.6rem,4vw,3.4rem);font-weight:600;letter-spacing:-.04em;will-change:transform}
+.marquee span{margin-right:.8em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(40px,6vw,80px);flex-wrap:wrap}
+.head p{max-width:40ch;color:var(--g)}
+.dark .head p{color:#b5b5b5}
+.fam{border-top:1px solid var(--b);display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:40px;padding:36px 0}
+.fam h3{font-size:1.9rem;font-weight:600;letter-spacing:-.04em;line-height:1}
+.fam h3+p{margin-top:12px;color:var(--g);max-width:30ch;font-size:.98rem}
+.list{display:flex;flex-direction:column}
+.m{position:relative;z-index:0;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--l);text-decoration:none;transition:padding .6s var(--e),color .5s var(--e),opacity 1s var(--e) calc(var(--n,0)*90ms + .2s),transform 1.2s var(--e) calc(var(--n,0)*90ms + .2s)}
+.m::before{content:"";position:absolute;inset:0 -16px;background:var(--b);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--e);z-index:-1}
+.m:hover{color:#fff}
+.m:hover::before{transform:scaleY(1);transform-origin:top}
+.m:hover small{color:#bbb}
+.m:last-child{border-bottom:0}
+.m:hover{padding-left:16px}
+.m strong{font-weight:500;font-size:1.08rem;letter-spacing:-.02em}
+.m small,.tag{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--g)}
+.m .ar{transition:transform .6s var(--e)}
+.m:hover .ar{transform:translate(4px,-4px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #333}
+.stat{padding:40px 24px 0 0}
+.stat+.stat{padding-left:24px;border-left:1px solid #333}
+.stat b{display:block;font-size:clamp(3rem,8vw,7rem);font-weight:600;letter-spacing:-.06em;line-height:1}
+.stat span{display:block;margin-top:12px;color:#b5b5b5;max-width:24ch}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+.about p{font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.45;letter-spacing:-.015em}
+.about p+p{margin-top:1.2em;color:var(--g)}
+.cta{text-align:left}
+.cta h2{max-width:11ch;margin-bottom:48px}
+footer{padding:28px 0 36px;border-top:1px solid #333;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.92rem;color:#b5b5b5}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .i{display:inline-block;transition:transform 1.2s var(--e) calc(var(--n) * 70ms)}
+.js .split:not(.in) .i{transform:translateY(112%) rotate(5deg)}
+.js .rv{transition:opacity 1.1s var(--e),transform 1.3s var(--e)}
+.js .rv:not(.in){opacity:0;transform:translateY(36px)}
+.js .fam:not(.in) .m{opacity:0;transform:translateX(-24px)}
+.fam{position:relative}
+.fam::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--b);transform-origin:left;transition:transform 1.4s var(--e)}
+.js .fam:not(.in)::before{transform:scaleX(0)}
+.fam{border-top:0}
+.pg{position:absolute;left:0;top:0;height:3px;width:100%;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
+.intro{display:none}
+.js .intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;pointer-events:none;animation:out 1s .95s var(--e) forwards}
+.intro img{width:min(34vw,150px);filter:invert(1);animation:pop 1s var(--e) both}
+@keyframes out{to{transform:translateY(-100%)}}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-12deg)}to{opacity:1;transform:none}}
+.cur{display:none}
+.fine .cur{display:block;position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:200;transition:width .4s var(--e),height .4s var(--e),margin .4s var(--e)}
+.fine .cur.big{width:72px;height:72px;margin:-36px 0 0 -36px}
+.fine,.fine a{cursor:none}
+.stat b{font-variant-numeric:tabular-nums}
+.pi{transform-box:fill-box;transform-origin:center;animation:asm 1.5s calc(1.5s + var(--i)*90ms) var(--e) both}
+.pc{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--mx,0)*var(--z)*1px),calc(var(--my,0)*var(--z)*1px))}
+.ol{fill:none;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s calc(2.4s + var(--i)*90ms) var(--e) forwards}
+@keyframes asm{from{opacity:0;transform:translate(calc(var(--dx)*-1.4px),calc(var(--dy)*-1.4px)) rotate(calc(var(--dr)*-3deg))}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.big{display:flex;justify-content:space-between;font-size:17.4vw;font-weight:600;letter-spacing:-.06em;line-height:.9;padding:.12em 0 .1em;margin-bottom:24px;user-select:none}
+.big .l{display:inline-block;transition:transform .7s var(--e);cursor:default}
+.big .l:hover{transform:translateY(-.16em)}
+.big .l:hover+.l,.big .l:has(+.l:hover){transform:translateY(-.06em)}
+.arw{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none;transition:transform .6s var(--e)}
+.btn:hover .arw{transform:translate(3px,-3px)}
+.btn:hover .arw.dn{transform:translateY(4px)}
+.m .ar{display:flex}
+.m .arw{width:1.3em;height:1.3em}
+@media(max-width:820px){
+nav{gap:20px}
+.hero{grid-template-columns:1fr}
+.mark{justify-self:start;width:56%;order:-1}
+.hero-foot{flex-direction:column;align-items:flex-start}
+.fam,.about{grid-template-columns:1fr}
+.fam{gap:20px}
+.m{grid-template-columns:1fr auto}
+.m small{display:none}
+.stats{grid-template-columns:1fr}
+.stat,.stat+.stat{padding:28px 0;border-left:0;border-bottom:1px solid #333}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro"><img src="wikimind.png" alt=""></div>
+<div class="cur"></div>
+<header>
+<div class="pg"></div>
+<div class="wrap bar">
+<a class="logo" href="#top"><img src="wikimind.png" alt="">WikiMind</a>
+<nav>
+<a href="#modeles">Modèles</a>
+<a href="#apropos">À propos</a>
+<a href="https://huggingface.co/Tom09S">Hugging Face</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+<h1><span><b>Des modèles</b></span><span><b>ouverts,</b></span><span><b>petits et vifs.</b></span></h1>
+<svg class="mark" viewBox="30 60 640 590" role="img" aria-label="Logo WikiMind"><defs><pattern id="hd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".28" stroke-width="1.1"/></pattern><pattern id="hl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".26" stroke-width="1"/></pattern><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g filter="url(#rough)"><g class="pi" style="--dx:-150;--dy:-110;--dr:-12;--z:26;--i:0"><g class="pc"><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="#000"/><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="url(#hd)"/><path class="ol" d="M46 187 L221 78 L221 262 L55 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:-60;--dy:-150;--dr:9;--z:40;--i:1"><g class="pc"><path d="M55 355 L221 262 L342 355 Z" fill="#b9b9b9"/><path d="M55 355 L221 262 L342 355 Z" fill="url(#hl)"/><path class="ol" d="M55 355 L221 262 L342 355 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-120;--dy:110;--dr:10;--z:32;--i:2"><g class="pc"><path d="M55 355 L342 355 L221 447 Z" fill="#111"/><path d="M55 355 L342 355 L221 447 Z" fill="url(#hd)"/><path class="ol" d="M55 355 L342 355 L221 447 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:110;--dy:-120;--dr:-9;--z:36;--i:3"><g class="pc"><path d="M481 262 L362 355 L645 355 Z" fill="#111"/><path d="M481 262 L362 355 L645 355 Z" fill="url(#hd)"/><path class="ol" d="M481 262 L362 355 L645 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:70;--dr:12;--z:44;--i:4"><g class="pc"><path d="M362 355 L645 355 L490 449 Z" fill="#b9b9b9"/><path d="M362 355 L645 355 L490 449 Z" fill="url(#hl)"/><path class="ol" d="M362 355 L645 355 L490 449 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:150;--dy:150;--dr:-10;--z:28;--i:5"><g class="pc"><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="#000"/><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="url(#hd)"/><path class="ol" d="M484 450 L657 355 L657 542 L483 635 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:-150;--dr:18;--z:56;--i:6"><g class="pc"><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="#5a5a5a"/><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="url(#hl)"/><path class="ol" d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-170;--dy:140;--dr:-18;--z:60;--i:7"><g class="pc"><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="#5a5a5a"/><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="url(#hl)"/><path class="ol" d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" pathLength="1" stroke="#444"/></g></g></g></svg>
+<div class="hero-foot">
+<p>WikiMind conçoit et publie des modèles de langage open source, pensés pour le français et pour tourner là où on en a besoin, jusque sur un simple ordinateur.</p>
+<a class="btn" href="#modeles">Voir les modèles <svg class="arw dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+</div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div>
+<span>Open source</span><span>Français</span><span>Efficacité</span><span>GGUF</span><span>Hugging Face</span><span>Architectures sobres</span>
+<span>Open source</span><span>Français</span><span>Efficacité</span><span>GGUF</span><span>Hugging Face</span><span>Architectures sobres</span>
+</div></div>
+
+<section id="modeles">
+<div class="wrap">
+<div class="head">
+<h2>Les modèles</h2>
+<p>Une sélection de ce qui est publié sur Hugging Face. Chaque lien mène directement à la fiche du modèle.</p>
+</div>
+
+<div class="fam">
+<div><h3>Chat</h3><p>Modèles de conversation de 100 millions de paramètres.</p></div>
+<div class="list">
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-chat-rag-4k"><strong>wikimind-4-100M-chat-rag-4k</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft2-4k"><strong>wikimind-4-100M-chat-sft2-4k</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-chat-sft1"><strong>wikimind-4-100M-chat-sft1</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+</div>
+</div>
+
+<div class="fam">
+<div><h3>Complétion</h3><p>Entraînés de zéro, avec une version GGUF prête à l'emploi.</p></div>
+<div class="list">
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion-GGUF"><strong>wikimind-4-100M-completion-GGUF</strong><small>0,1B &middot; 1,76k téléchargements</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion"><strong>wikimind-4-100M-completion</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v3"><strong>wikimind-4-100M-completion-v3</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-completion-v2"><strong>wikimind-4-100M-completion-v2</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+</div>
+</div>
+
+<div class="fam">
+<div><h3>Engram</h3><p>Recherches sur de nouvelles architectures efficaces.</p></div>
+<div class="list">
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v6"><strong>wikimind-4-100M-engram-v6</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+<a class="m" href="https://huggingface.co/Tom09S/wikimind-4-100M-engram-v5"><strong>wikimind-4-100M-engram-v5</strong><small>0,1B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+</div>
+</div>
+
+<div class="fam">
+<div><h3>Maths</h3><p>Un modèle de 5B spécialisé, en GGUF.</p></div>
+<div class="list">
+<a class="m" href="https://huggingface.co/Tom09S/WikiMind-4-5B-E2B-Math-GGUF"><strong>WikiMind-4-5B-E2B-Math-GGUF</strong><small>5B &middot; 3,37k téléchargements</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a>
+</div>
+</div>
+
+<div style="border-top:1px solid var(--b);padding-top:32px">
+<a class="btn" href="https://huggingface.co/Tom09S/models">Tous les modèles (27) <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+</div>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap">
+<div class="head">
+<h2>En chiffres</h2>
+<p>Un laboratoire à taille humaine, qui publie en continu.</p>
+</div>
+<div class="stats">
+<div class="stat"><b data-to="27">27</b><span>modèles publiés sur Hugging Face</span></div>
+<div class="stat"><b data-to="100" data-suf="M">100M</b><span>paramètres pour les plus compacts</span></div>
+<div class="stat"><b data-to="100" data-suf="%">100%</b><span>open source et téléchargeable</span></div>
+</div>
+</div>
+</section>
+
+<section id="apropos">
+<div class="wrap about">
+<h2>Qualité et vitesse, sans compromis inutile.</h2>
+<div>
+<p>WikiMind explore de nouvelles architectures efficaces pour trouver le bon équilibre entre qualité et rapidité. L'objectif : des modèles que l'on peut vraiment exécuter chez soi.</p>
+<p>Tout est développé et publié par Tom, de l'entraînement à la quantification, avec une attention particulière portée à la langue française.</p>
+</div>
+</div>
+</section>
+
+<section class="dark cta">
+<div class="wrap">
+<h2>Essayez-les maintenant.</h2>
+<a class="btn" href="https://huggingface.co/Tom09S">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+</div>
+<div class="wrap" style="margin-top:clamp(60px,8vw,110px)">
+<div class="big" role="img" aria-label="WIKIMIND"><span class="l" aria-hidden="true">W</span><span class="l" aria-hidden="true">I</span><span class="l" aria-hidden="true">K</span><span class="l" aria-hidden="true">I</span><span class="l" aria-hidden="true">M</span><span class="l" aria-hidden="true">I</span><span class="l" aria-hidden="true">N</span><span class="l" aria-hidden="true">D</span></div>
+<footer>
+<span>WikiMind</span>
+<span><a href="https://huggingface.co/Tom09S">Hugging Face</a> &nbsp; <a href="https://github.com/chpalitom09-bot">GitHub</a></span>
+</footer>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var d=document,r=d.documentElement;
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce;
+if(fine)r.classList.add("fine");
+
+d.querySelectorAll("h2").forEach(function(h){
+var t=h.textContent.trim().split(/\s+/);
+h.setAttribute("aria-label",t.join(" "));
+h.innerHTML=t.map(function(w,i){return '<span class="w" aria-hidden="true"><span class="i" style="--n:'+i+'">'+w+"</span></span>"}).join(" ");
+h.classList.add("split");
+});
+d.querySelectorAll(".fam .list").forEach(function(l){
+l.querySelectorAll(".m").forEach(function(m,i){m.style.setProperty("--n",i)});
+});
+d.querySelectorAll(".head p,.about>div,.stat,.cta .btn,.fam,#modeles .btn").forEach(function(e){
+if(!e.classList.contains("fam")&&e.closest(".hero"))return;
+e.classList.add("rv");
+});
+d.querySelectorAll(".stat").forEach(function(e,i){e.style.transitionDelay=i*120+"ms"});
+
+function count(el){
+var to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now(),dur=1900;
+(function f(t){
+var k=Math.min((t-t0)/dur,1),v=k===1?1:1-Math.pow(2,-10*k);
+el.textContent=Math.round(to*v)+suf;
+if(k<1)requestAnimationFrame(f);
+})(t0);
+}
+var io=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(!e.isIntersecting)return;
+e.target.classList.add("in");
+e.target.querySelectorAll("[data-to]").forEach(count);
+io.unobserve(e.target);
+});
+},{threshold:.18});
+d.querySelectorAll(".split,.rv").forEach(function(e){io.observe(e)});
+
+var mq=d.querySelector(".marquee div"),half=0,x=0,vel=0,dir=-1,last=scrollY,sy=0;
+var mark=d.querySelector(".mark"),mx=0,my=0,tmx=0,tmy=0,ts=0,cs=0;
+var cur=d.querySelector(".cur"),cx=0,cy=0,tx=0,ty=0;
+function size(){half=mq.scrollWidth/2}
+size();addEventListener("resize",size);
+addEventListener("load",size);
+addEventListener("mousemove",function(e){
+tx=e.clientX;ty=e.clientY;
+tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;
+});
+if(fine){
+d.querySelectorAll("a,.btn").forEach(function(a){
+a.addEventListener("mouseenter",function(){cur.classList.add("big")});
+a.addEventListener("mouseleave",function(){cur.classList.remove("big")});
+});
+d.querySelectorAll(".btn").forEach(function(b){
+b.addEventListener("mousemove",function(e){
+var q=b.getBoundingClientRect();
+var dx=e.clientX-(q.left+q.width/2),dy=e.clientY-(q.top+q.height/2);
+b.style.transform="translate("+dx*.28+"px,"+dy*.4+"px)";
+});
+b.addEventListener("mouseleave",function(){b.style.transform=""});
+});
+}
+function tick(){
+var y=scrollY,dv=y-last;last=y;
+if(dv!==0)dir=dv>0?-1:1;
+vel+=(Math.min(Math.abs(dv),60)*.35-vel)*.08;
+x+=dir*(.7+vel);
+if(half){if(x<=-half)x+=half;if(x>0)x-=half;mq.style.transform="translate3d("+x+"px,0,0)"}
+var max=d.documentElement.scrollHeight-innerHeight;
+r.style.setProperty("--p",max>0?y/max:0);
+ts=Math.min(y/innerHeight,1);cs+=(ts-cs)*.1;
+mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+mark.style.setProperty("--s",cs);
+mark.style.setProperty("--mx",fine?mx:0);
+mark.style.setProperty("--my",fine?my:0);
+if(fine){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform="translate3d("+cx+"px,"+cy+"px,0)"}
+requestAnimationFrame(tick);
+}
+if(!reduce)requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
