@@ -68,7 +68,7 @@ main{margin-left:var(--sw);transition:margin-left .6s var(--e)}
 @keyframes up{from{transform:translateY(112%) rotate(4deg)}to{transform:none}}
 .mark{justify-self:end;width:min(100%,520px);height:auto;overflow:visible;mix-blend-mode:multiply}
 .pi{transform-box:fill-box;transform-origin:center;animation:asm 1.5s calc(1.5s + var(--i)*90ms) var(--e) both}
-.pc{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--mx,0)*var(--z)*1px - var(--sp,0)*var(--dx)*.9px),calc(var(--my,0)*var(--z)*1px - var(--sp,0)*var(--dy)*.9px)) rotate(calc(var(--sp,0)*var(--dr)*-6deg))}
+.pc{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--mx,0)*var(--z)*1px - var(--sp,0)*var(--dx)*.9px - var(--ex,0)*var(--dx)*1.7px),calc(var(--my,0)*var(--z)*1px - var(--sp,0)*var(--dy)*.9px - var(--ex,0)*var(--dy)*1.7px)) rotate(calc(var(--sp,0)*var(--dr)*-6deg + var(--ex,0)*var(--dr)*-15deg))}
 .ol{fill:none;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s calc(2.4s + var(--i)*90ms) var(--e) forwards}
 @keyframes asm{from{opacity:0;transform:translate(calc(var(--dx)*-1.4px),calc(var(--dy)*-1.4px)) rotate(calc(var(--dr)*-3deg))}to{opacity:1;transform:none}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -310,6 +310,12 @@ details p{margin-top:10px;color:#555;max-width:60ch}
 .sel i{position:absolute;width:8px;height:8px;background:#fff;border:1px solid #000}
 .sel i:nth-of-type(1){left:-4px;top:-4px}.sel i:nth-of-type(2){right:-4px;top:-4px}.sel i:nth-of-type(3){left:-4px;bottom:-4px}.sel i:nth-of-type(4){right:-4px;bottom:-4px}
 .sel .lb{position:absolute;left:-1px;top:100%;margin-top:8px;white-space:nowrap}
+#accueil{position:relative}
+#accueil .hero{position:relative;z-index:1}
+.spot{position:absolute;left:0;right:0;top:0;height:100svh;z-index:0;pointer-events:none;background:radial-gradient(#000 1.3px,transparent 1.7px) 0 0/28px 28px;opacity:.4;-webkit-mask-image:radial-gradient(240px circle at var(--x,-400px) var(--y,-400px),#000,transparent);mask-image:radial-gradient(240px circle at var(--x,-400px) var(--y,-400px),#000,transparent)}
+@media(hover:none){.spot{display:none}}
+.rw{display:block;font-style:normal;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.rw.nt{transition:none}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -369,6 +375,7 @@ main{margin-left:0;padding-top:64px}
 
 <main>
 <div class="view" id="accueil">
+<i class="spot" aria-hidden="true"></i>
 <div class="wrap hero">
 <h1><span><b>Des modèles</b></span><span><b>ouverts,</b></span><span><b>petits et vifs.</b></span></h1>
 <svg class="mark" viewBox="30 60 640 590" role="img" aria-label="Logo WikiMind"><defs><pattern id="hd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".28" stroke-width="1.1"/></pattern><pattern id="hl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".26" stroke-width="1"/></pattern><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g filter="url(#rough)"><g class="pi" style="--dx:-150;--dy:-110;--dr:-12;--z:26;--i:0"><g class="pc"><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="#000"/><path d="M46 187 L221 78 L221 262 L55 355 Z" fill="url(#hd)"/><path class="ol" d="M46 187 L221 78 L221 262 L55 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:-60;--dy:-150;--dr:9;--z:40;--i:1"><g class="pc"><path d="M55 355 L221 262 L342 355 Z" fill="#b9b9b9"/><path d="M55 355 L221 262 L342 355 Z" fill="url(#hl)"/><path class="ol" d="M55 355 L221 262 L342 355 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-120;--dy:110;--dr:10;--z:32;--i:2"><g class="pc"><path d="M55 355 L342 355 L221 447 Z" fill="#111"/><path d="M55 355 L342 355 L221 447 Z" fill="url(#hd)"/><path class="ol" d="M55 355 L342 355 L221 447 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:110;--dy:-120;--dr:-9;--z:36;--i:3"><g class="pc"><path d="M481 262 L362 355 L645 355 Z" fill="#111"/><path d="M481 262 L362 355 L645 355 Z" fill="url(#hd)"/><path class="ol" d="M481 262 L362 355 L645 355 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:70;--dr:12;--z:44;--i:4"><g class="pc"><path d="M362 355 L645 355 L490 449 Z" fill="#b9b9b9"/><path d="M362 355 L645 355 L490 449 Z" fill="url(#hl)"/><path class="ol" d="M362 355 L645 355 L490 449 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:150;--dy:150;--dr:-10;--z:28;--i:5"><g class="pc"><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="#000"/><path d="M484 450 L657 355 L657 542 L483 635 Z" fill="url(#hd)"/><path class="ol" d="M484 450 L657 355 L657 542 L483 635 Z" pathLength="1" stroke="#000"/></g></g><g class="pi" style="--dx:170;--dy:-150;--dr:18;--z:56;--i:6"><g class="pc"><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="#5a5a5a"/><path d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" fill="url(#hl)"/><path class="ol" d="M482 85 C545 85 588 115 588 152 C588 190 545 222 482 222 Z" pathLength="1" stroke="#444"/></g></g><g class="pi" style="--dx:-170;--dy:140;--dr:-18;--z:60;--i:7"><g class="pc"><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="#5a5a5a"/><path d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" fill="url(#hl)"/><path class="ol" d="M222 490 C160 490 115 520 115 560 C115 600 160 632 222 632 Z" pathLength="1" stroke="#444"/></g></g></g></svg>
@@ -801,6 +808,42 @@ stop();var id=++bid;list=prep(v);
 setTimeout(function(){if(id===bid)run(list,id)},320);
 }
 return {start:start,stop:stop};
+})();
+</script>
+<script>
+/* Accueil : trois petites surprises */
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,home=document.getElementById("accueil");
+/* 1. Une grille de points qui apparaît sous le curseur */
+var sp=document.querySelector(".spot"),px=0,py=0,pend=false;
+addEventListener("pointermove",function(e){
+if(e.pointerType==="touch"||!home.classList.contains("on")||scrollY>innerHeight)return;
+var r=sp.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+if(!pend){pend=true;requestAnimationFrame(function(){pend=false;sp.style.setProperty("--x",px+"px");sp.style.setProperty("--y",py+"px")})}
+});
+if(reduce)return;
+/* 2. Le dernier mot du titre défile comme une machine à sous */
+var b=document.querySelector(".hero h1 span:nth-child(3) b"),W=["petits et vifs.","légers, locaux.","sobres, rapides."],n=0,i=document.createElement("i");
+i.className="rw";i.textContent=b.textContent;b.textContent="";b.appendChild(i);
+function roll(){
+if(document.hidden||!home.classList.contains("on")||scrollY>innerHeight*.6)return;
+i.style.transform="translateY(-110%)";
+setTimeout(function(){n=(n+1)%W.length;i.classList.add("nt");i.textContent=W[n];i.style.transform="translateY(110%)";void i.offsetWidth;i.classList.remove("nt");i.style.transform="translateY(0)"},620);
+}
+setTimeout(function(){setInterval(roll,3800)},5200);
+/* 3. Le logo se disperse puis revient en ressort : au clic, et une fois tout seul pour le montrer */
+var mk=document.querySelector(".mark"),busy=false;
+function pop(a){
+if(busy)return;busy=true;var t0=performance.now();
+(function f(t){
+var k=(t-t0)/1500,v;
+if(k>=1){mk.style.setProperty("--ex",0);busy=false;return}
+if(k<.22)v=1-Math.pow(1-k/.22,3);else{var q=(k-.22)/.78;v=Math.exp(-4*q)*Math.cos(9*q)}
+mk.style.setProperty("--ex",(v*a).toFixed(3));requestAnimationFrame(f);
+})(t0);
+}
+mk.addEventListener("click",function(){pop(1)});
+setTimeout(function(){if(home.classList.contains("on")&&scrollY<80)pop(.4)},7500);
 })();
 </script>
 <div id="pwa" role="dialog" aria-label="Installer l’application" hidden><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i><div><strong>Installer WikiMind</strong><p class="pt1">Un accès direct depuis ton écran, même sans connexion.</p><p class="pt2">Touche Partager, puis « Sur l’écran d’accueil ».</p><div class="pbt"><button class="pb" id="pi">Installer</button><button class="pn" id="pn">Plus tard</button></div></div></div>
