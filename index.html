@@ -347,6 +347,18 @@ section.dark{will-change:clip-path}
 .os li.dn{border-color:#000;color:#555}
 .os li.on{border-color:#000;color:#000}
 .oc-n{margin-top:28px;color:var(--g);font-size:.9rem}
+@supports selector(::-webkit-scrollbar){
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background-color:var(--sb,#000);border:3px solid transparent;border-radius:999px;background-clip:padding-box;transition:background-color .3s}
+::-webkit-scrollbar-thumb:hover{background-color:var(--sbh,#555)}
+::-webkit-scrollbar-corner{background:transparent}
+}
+@supports not selector(::-webkit-scrollbar){
+*{scrollbar-width:thin;scrollbar-color:var(--sb,#000) transparent}
+}
+#sb,.hmw{--sb:#cfcfcf;--sbh:#8f8f8f}
+.cb,.oo{--sb:#5a5a5a;--sbh:#9a9a9a}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -419,7 +431,7 @@ main{margin-left:0;padding-top:64px}
 </div>
 <section class="stm"><div class="wrap"><p id="stm">Des modèles légers, rapides et ouverts, pensés pour tourner chez toi.</p></div></section>
 <!-- Chaque semaine : changer data-to ET le nombre affiché -->
-<section class="dark"><div class="wrap dl rv"><b data-to="40464" data-dur="15000">40 464</b><span>téléchargements de nos modèles sur Hugging Face</span></div></section>
+<section class="dark"><div class="wrap dl rv"><b data-to="40541" data-dur="15000">40 541</b><span>téléchargements de nos modèles sur Hugging Face</span></div></section>
 <section><div class="wrap">
 <div class="head"><h2>Même question, deux vitesses</h2></div>
 <div class="dm">
