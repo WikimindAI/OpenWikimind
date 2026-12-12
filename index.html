@@ -68,7 +68,7 @@ main{margin-left:var(--sw);transition:margin-left .6s var(--e)}
 @keyframes up{from{transform:translateY(112%) rotate(4deg)}to{transform:none}}
 .mark{justify-self:end;width:min(100%,520px);height:auto;overflow:visible;mix-blend-mode:multiply}
 .pi{transform-box:fill-box;transform-origin:center;animation:asm 1.5s calc(1.5s + var(--i)*90ms) var(--e) both}
-.pc{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--mx,0)*var(--z)*1px - var(--sp,0)*var(--dx)*.9px - var(--ex,0)*var(--dx)*1.7px),calc(var(--my,0)*var(--z)*1px - var(--sp,0)*var(--dy)*.9px - var(--ex,0)*var(--dy)*1.7px)) rotate(calc(var(--sp,0)*var(--dr)*-6deg + var(--ex,0)*var(--dr)*-15deg))}
+.pc{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--mx,0)*var(--z)*1px),calc(var(--my,0)*var(--z)*1px))}
 .ol{fill:none;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s calc(2.4s + var(--i)*90ms) var(--e) forwards}
 @keyframes asm{from{opacity:0;transform:translate(calc(var(--dx)*-1.4px),calc(var(--dy)*-1.4px)) rotate(calc(var(--dr)*-3deg))}to{opacity:1;transform:none}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -223,7 +223,6 @@ body.nav #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .sc .arw{width:2em;height:2em}
 .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .hero h1{transform:translateY(calc(var(--sp,0)*-50px))}
-.mark{opacity:calc(1 - var(--sp,0)*.7)}
 .dp{min-height:0}
 .ch{flex:1;display:flex;flex-direction:column;gap:12px;min-height:17em}
 .bu,.ba{max-width:90%;padding:11px 16px;font-size:clamp(.98rem,1.2vw,1.08rem);line-height:1.5;letter-spacing:-.005em}
@@ -325,6 +324,9 @@ section.dark{will-change:clip-path}
 .mt span{padding-right:.35em;font-size:clamp(3.2rem,10vw,9rem);font-weight:600;letter-spacing:-.05em;line-height:1;white-space:nowrap}
 .mt span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px #000}
 .sg{flex:none;width:clamp(2.4rem,7vw,6.2rem);height:auto;margin-right:.35em;color:#000}
+.soon{cursor:default}
+.soonb{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid currentColor;border-radius:999px;font-size:.9rem;font-weight:500;white-space:nowrap}
+.soonb i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:bl 1.4s steps(1) infinite}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -373,11 +375,11 @@ main{margin-left:0;padding-top:64px}
 <nav>
 <a class="it" href="#accueil">Accueil</a>
 <hr class="sp">
-<a class="it" href="#m-100m">WikiMind 4 100M</a><a class="it" href="#m-5b">WikiMind 4 5B E2B</a><a class="it" href="#m-moe">WikiMind MoE 3B A0.9B</a>
+<a class="it" href="#m-100m">WikiMind 4 100M</a><a class="it" href="#m-moe">WikiMind MoE 3B A0.9B</a><a class="it" href="#m-5b">WikiMind 4 5B E2B</a>
 <hr class="sp">
 <a class="it" href="#b-score">Score global</a><a class="it" href="#b-vitesse">Vitesse</a><a class="it" href="#b-ram">Mémoire (RAM)</a><a class="it" href="#b-cat">Catégories</a>
 <hr class="sp">
-<a class="it" href="#g-100m">Installer 100M</a><a class="it" href="#g-5b">Installer 5B E2B</a><a class="it" href="#g-moe">Installer MoE</a>
+<a class="it" href="#g-100m">Installer 100M</a><a class="it" href="#g-moe">Installer MoE</a><a class="it" href="#g-5b">Installer 5B E2B</a>
 </nav>
 <div class="ext"><a href="https://huggingface.co/Tom09S" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="huggingfacelogo.png" alt="" onerror="this.parentNode.remove()"></i>Hugging Face</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><a href="https://github.com/chpalitom09-bot" target="_blank" rel="noopener"><span class="ex"><i class="lg"><img src="githublogo.png" alt="" onerror="this.parentNode.remove()"></i>GitHub</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a><button id="inst" hidden>Installer l’application</button></div>
 </aside>
@@ -404,10 +406,10 @@ main{margin-left:0;padding-top:64px}
 </div>
 <div class="dn"><span>Vitesses mesurées sur notre banc : 20,2 contre 4,7 jetons par seconde.</span><button class="btn" id="rp">Autre question</button></div>
 </div></section>
-<div class="mq" aria-hidden="true"><div class="mt"><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></div></div>
+<div class="mq" aria-hidden="true"><div class="mt"><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>OCR</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>OCR</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></div></div>
 <section><div class="wrap">
 <div class="head"><h2>Trois familles</h2></div>
-<div class="stk"><a class="sc" style="--i:0" href="#m-100m"><div class="st"><div><h3>WikiMind 4 100M</h3><p>Chat, complétion, engram</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>100M</b><i class="dim"></i></a><a class="sc lt" style="--i:1" href="#m-5b"><div class="st"><div><h3>WikiMind 4 5B E2B</h3><p>Généraliste, code, maths</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>5B</b><i class="dim"></i></a><a class="sc" style="--i:2" href="#m-moe"><div class="st"><div><h3>WikiMind MoE</h3><p>Mélange d’experts, 0,9B actifs</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>3B</b><i class="dim"></i></a></div>
+<div class="stk"><a class="sc" style="--i:0" href="#m-100m"><div class="st"><div><h3>WikiMind 4 100M</h3><p>Chat, complétion, engram</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>100M</b><i class="dim"></i></a><a class="sc lt" style="--i:1" href="#m-moe"><div class="st"><div><h3>WikiMind MoE</h3><p>Mélange d’experts, 0,9B actifs</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>3B</b><i class="dim"></i></a><a class="sc" style="--i:2" href="#m-5b"><div class="st"><div><h3>WikiMind 4 5B E2B</h3><p>Généraliste, code, maths</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>5B</b><i class="dim"></i></a><div class="sc lt soon" style="--i:3"><div class="st"><div><h3>WikiMind OCR</h3><p>Reconnaissance de texte dans les images</p></div><span class="soonb"><i></i>Bientôt</span></div><b>OCR</b><i class="dim"></i></div></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="head"><h2>En chiffres</h2></div>
@@ -749,10 +751,10 @@ var $=function(a,r){return [].slice.call((r||document).querySelectorAll(a))};
 var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function tween(ms,fn){return new Promise(function(res){var t0=performance.now();(function f(){var k=Math.min(1,(performance.now()-t0)/ms);fn(k);k<1?requestAnimationFrame(f):res()})()})}
-var P=[["WikiMind 4","#000","#fff","#fff"],["WikiMind Chat","#fff","#000","#000"],["WikiMind MoE","#555","#fff","#fff"],["WikiMind Coder","#ccc","#000","#000"],["WikiMind Math","#222","#fff","#fff"]];
+var P=[["WikiMind 4","#000","#fff","#fff"],["WikiMind Chat","#fff","#000","#000"],["WikiMind MoE","#555","#fff","#fff"],["WikiMind Coder","#ccc","#000","#000"],["WikiMind Math","#222","#fff","#fff"],["WikiMind OCR","#888","#fff","#fff"]];
 var SEL=[[".vh h1","type"],[".vh p","type"],[".hero .mark","frame"],[".hero-foot","frame"],[".gb .btn","click"],[".dc .ps,.dc .tabs","frame"],[".fm,.bc,.hmw,.leg,.dark[style*='clamp(24px']","frame"]];
 var C=null,bid=0,list=[],live=false;
-function away(i){var W=innerWidth,H=innerHeight;return [[-130,H*.3],[W*.5,-130],[W+130,H*.25],[W+130,H*.8],[W*.4,H+130]][i]}
+function away(i){var W=innerWidth,H=innerHeight;return [[-130,H*.3],[W*.5,-130],[W+130,H*.25],[W+130,H*.8],[W*.4,H+130],[W*.75,-130]][i]}
 function mk(){if(C)return;C=P.map(function(p,i){var el=document.createElement("div");el.className="mc";el.setAttribute("aria-hidden","true");el.style.cssText="--f:"+p[1]+";--t:"+p[2]+";--s:"+p[3];el.innerHTML='<svg viewBox="0 0 16 22"><path d="M1.5 1.5v16.2l4.3-3.9 3 6.7 3.1-1.4-3-6.6h6z"/></svg><span>'+p[0]+"</span>";document.body.appendChild(el);var o=away(i);return {el:el,name:p[0],p:p,x:o[0],y:o[1],tx:o[0],ty:o[1],k:.16+i*.015,q:Promise.resolve()}})}
 function rend(){C.forEach(function(c){c.x+=(c.tx-c.x)*c.k;c.y+=(c.ty-c.y)*c.k;c.el.style.transform="translate3d("+c.x+"px,"+c.y+"px,0)"});if(live)requestAnimationFrame(rend)}
 function go(c,x,y,ms,free){
@@ -842,19 +844,6 @@ i.style.transform="translateY(-110%)";
 setTimeout(function(){n=(n+1)%W.length;i.classList.add("nt");i.textContent=W[n];i.style.transform="translateY(110%)";void i.offsetWidth;i.classList.remove("nt");i.style.transform="translateY(0)"},620);
 }
 setTimeout(function(){setInterval(roll,3800)},5200);
-/* 3. Le logo se disperse puis revient en ressort : au clic, et une fois tout seul pour le montrer */
-var mk=document.querySelector(".mark"),busy=false;
-function pop(a){
-if(busy)return;busy=true;var t0=performance.now();
-(function f(t){
-var k=(t-t0)/1500,v;
-if(k>=1){mk.style.setProperty("--ex",0);busy=false;return}
-if(k<.22)v=1-Math.pow(1-k/.22,3);else{var q=(k-.22)/.78;v=Math.exp(-4*q)*Math.cos(9*q)}
-mk.style.setProperty("--ex",(v*a).toFixed(3));requestAnimationFrame(f);
-})(t0);
-}
-mk.addEventListener("click",function(){pop(1)});
-setTimeout(function(){if(home.classList.contains("on")&&scrollY<80)pop(.4)},7500);
 })();
 </script>
 <script>
