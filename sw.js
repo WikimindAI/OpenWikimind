@@ -1,6 +1,6 @@
 const V="wikimind-v1";
 const IDX=new URL("./",self.location).href;
-const SHELL=[IDX,"manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","googlelogo.png","mistrallogo.png","openailogo.png","qwenlogo.png","microsoftlogo.png","huggingfacelogo.png","githublogo.png"];
+const SHELL=[IDX,"manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","ocr-demo.png","googlelogo.png","mistrallogo.png","openailogo.png","qwenlogo.png","microsoftlogo.png","huggingfacelogo.png","githublogo.png"];
 
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()));

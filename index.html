@@ -324,9 +324,29 @@ section.dark{will-change:clip-path}
 .mt span{padding-right:.35em;font-size:clamp(3.2rem,10vw,9rem);font-weight:600;letter-spacing:-.05em;line-height:1;white-space:nowrap}
 .mt span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px #000}
 .sg{flex:none;width:clamp(2.4rem,7vw,6.2rem);height:auto;margin-right:.35em;color:#000}
-.soon{cursor:default}
-.soonb{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid currentColor;border-radius:999px;font-size:.9rem;font-weight:500;white-space:nowrap}
-.soonb i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:bl 1.4s steps(1) infinite}
+.soonb{font-size:.95rem;font-weight:500;white-space:nowrap;opacity:.7}
+.it .tg{margin-left:auto;font-size:.75rem;opacity:.6}
+.oc{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.od{position:relative;overflow:hidden;line-height:0;border:1px solid var(--l);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.1);opacity:0;transform:translateY(16px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.od.in{opacity:1;transform:none}
+.od img{display:block;width:100%;height:auto}
+.bb{position:absolute;border:1.5px solid #000;border-radius:3px;pointer-events:none;transition:background .3s;animation:bbin .45s var(--e) both}
+.bb.rd{background:rgba(0,0,0,.09)}
+.bb::after{content:attr(data-n);position:absolute;left:-1.5px;top:-17px;padding:1px 6px;border-radius:3px;background:#000;color:#fff;font:500 10px/1.5 "Geist Mono",ui-monospace,Menlo,monospace}
+@keyframes bbin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:#000;box-shadow:0 0 18px 6px rgba(0,0,0,.22);opacity:0;pointer-events:none}
+.oo{padding:clamp(20px,2.4vw,30px);background:#000;color:#fff;border-radius:20px}
+.oo-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#a8a8a8;font-size:.9rem}
+.oo-h i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1.4s steps(1) infinite}
+.oo-t{min-height:11em;white-space:pre-wrap;font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.75}
+.oo-t::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:2px;vertical-align:-.15em;background:currentColor;animation:bl 1s steps(1) infinite}
+.os{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(36px,5vw,64px);list-style:none}
+.os li{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--l);color:var(--g);transition:border-color .5s var(--e),color .5s var(--e)}
+.os b{font:500 .8rem "Geist Mono",ui-monospace,Menlo,monospace}
+.os strong{font-size:1.2rem;font-weight:600;letter-spacing:-.02em}
+.os li.dn{border-color:#000;color:#555}
+.os li.on{border-color:#000;color:#000}
+.oc-n{margin-top:28px;color:var(--g);font-size:.9rem}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -353,6 +373,8 @@ main{margin-left:0;padding-top:64px}
 .fam-t{flex-direction:column;gap:8px}
 .fm-g{grid-template-columns:1fr}
 .dm{grid-template-columns:1fr}
+.oc{grid-template-columns:1fr}
+.os{grid-template-columns:1fr 1fr}
 .dp{min-height:300px}
 .br{grid-template-columns:1fr 84px}
 .br .nm{grid-column:1/-1}
@@ -375,7 +397,7 @@ main{margin-left:0;padding-top:64px}
 <nav>
 <a class="it" href="#accueil">Accueil</a>
 <hr class="sp">
-<a class="it" href="#m-100m">WikiMind 4 100M</a><a class="it" href="#m-moe">WikiMind MoE 3B A0.9B</a><a class="it" href="#m-5b">WikiMind 4 5B E2B</a>
+<a class="it" href="#m-100m">WikiMind 4 100M</a><a class="it" href="#m-moe">WikiMind MoE 3B A0.9B</a><a class="it" href="#m-5b">WikiMind 4 5B E2B</a><a class="it" href="#m-ocr">WikiMind OCR<span class="tg">Bientôt</span></a>
 <hr class="sp">
 <a class="it" href="#b-score">Score global</a><a class="it" href="#b-vitesse">Vitesse</a><a class="it" href="#b-ram">Mémoire (RAM)</a><a class="it" href="#b-cat">Catégories</a>
 <hr class="sp">
@@ -409,7 +431,7 @@ main{margin-left:0;padding-top:64px}
 <div class="mq" aria-hidden="true"><div class="mt"><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>OCR</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>OCR</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></div></div>
 <section><div class="wrap">
 <div class="head"><h2>Trois familles</h2></div>
-<div class="stk"><a class="sc" style="--i:0" href="#m-100m"><div class="st"><div><h3>WikiMind 4 100M</h3><p>Chat, complétion, engram</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>100M</b><i class="dim"></i></a><a class="sc lt" style="--i:1" href="#m-moe"><div class="st"><div><h3>WikiMind MoE</h3><p>Mélange d’experts, 0,9B actifs</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>3B</b><i class="dim"></i></a><a class="sc" style="--i:2" href="#m-5b"><div class="st"><div><h3>WikiMind 4 5B E2B</h3><p>Généraliste, code, maths</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>5B</b><i class="dim"></i></a><div class="sc lt soon" style="--i:3"><div class="st"><div><h3>WikiMind OCR</h3><p>Reconnaissance de texte dans les images</p></div><span class="soonb"><i></i>Bientôt</span></div><b>OCR</b><i class="dim"></i></div></div>
+<div class="stk"><a class="sc" style="--i:0" href="#m-100m"><div class="st"><div><h3>WikiMind 4 100M</h3><p>Chat, complétion, engram</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>100M</b><i class="dim"></i></a><a class="sc lt" style="--i:1" href="#m-moe"><div class="st"><div><h3>WikiMind MoE</h3><p>Mélange d’experts, 0,9B actifs</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>3B</b><i class="dim"></i></a><a class="sc" style="--i:2" href="#m-5b"><div class="st"><div><h3>WikiMind 4 5B E2B</h3><p>Généraliste, code, maths</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>5B</b><i class="dim"></i></a><a class="sc lt soon" href="#m-ocr" style="--i:3"><div class="st"><div><h3>WikiMind OCR</h3><p>Reconnaissance de texte dans les images</p></div><span class="soonb">Bientôt</span></div><b>OCR</b><i class="dim"></i></a></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="head"><h2>En chiffres</h2></div>
@@ -554,6 +576,19 @@ brew install llama.cpp      # macOS et Linux</code><button class="cp">Copier</bu
 <div style="margin-top:36px"><a class="btn" href="https://huggingface.co/Tom09S/wikimind-moe-3B-A0.9B-instruct-v2-GGUF" target="_blank" rel="noopener">Ouvrir sur Hugging Face <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a></div>
 </div>
 <div class="nx"><a class="m" href="#m-moe"><strong>Voir la fiche du modèle</strong><small>MoE</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#g-100m"><strong>Guide 100M</strong><small>Installation</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#g-5b"><strong>Guide 5B E2B</strong><small>Installation</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
+</div>
+</div>
+
+<div class="view" id="m-ocr">
+<div class="wrap">
+<div class="vh"><h1>WikiMind OCR</h1><p>Bientôt disponible. Il lit le texte des images et des documents.</p></div>
+<div class="oc">
+<div class="od"><img src="ocr-demo.png" alt="Capture de la page d’accueil de WikiMind" width="1348" height="764"><i class="scan"></i></div>
+<div class="oo"><div class="oo-h"><span>Texte reconnu</span></div><div class="oo-t"></div></div>
+</div>
+<ol class="os"><li><b>01</b><strong>Image</strong><span>L’image est chargée et préparée.</span></li><li><b>02</b><strong>Détection</strong><span>Le modèle repère les zones de texte.</span></li><li><b>03</b><strong>Lecture</strong><span>Chaque zone est lue, caractère par caractère.</span></li><li><b>04</b><strong>Texte</strong><span>Le résultat sort en texte que l’on peut copier.</span></li></ol>
+<p class="oc-n">Démonstration sur une capture de ce site : WikiMind OCR n’est pas encore publié.</p>
+<div class="nx"><a class="m" href="#m-100m"><strong>Voir WikiMind 4 100M</strong><small>100M</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#m-moe"><strong>Voir WikiMind MoE 3B A0.9B</strong><small>3B A0.9B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a><a class="m" href="#m-5b"><strong>Voir WikiMind 4 5B E2B</strong><small>5B</small><span class="ar"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></span></a></div>
 </div>
 </div>
 
@@ -878,6 +913,46 @@ mt.style.transform="translate3d("+x.toFixed(1)+"px,0,0) skewX("+(-dir*Math.min(v
 requestAnimationFrame(mf);
 }
 new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on){half=mt.scrollWidth/2;last=scrollY;requestAnimationFrame(mf)}}).observe(mq);
+})();
+</script>
+<script>
+/* WikiMind OCR : reconnaissance de texte sur une capture du site (illustration) */
+(function(){
+var oc=document.querySelector(".oc");if(!oc)return;
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var R=[[3.71, 32.72, 44.51, 12.43, "Des modèles"], [3.71, 47.38, 27.82, 11.26, "ouverts,"], [3.71, 60.99, 43.77, 12.57, "petits et vifs."], [3.71, 88.74, 36.94, 3.4, "WikiMind publie des modèles de langage open source, pensés"], [3.71, 92.41, 32.34, 3.4, "pour le français, qui tournent sur un simple ordinateur."], [81.6, 90.05, 10.83, 3.93, "Voir les modèles"]];
+var doc=oc.querySelector(".od"),out=oc.querySelector(".oo-t"),sc=oc.querySelector(".scan"),steps=[].slice.call(document.querySelectorAll(".os li")),id=0,boxes=[];
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function step(i){steps.forEach(function(s,j){s.classList.toggle("on",j===i);s.classList.toggle("dn",j<i)})}
+function clear(){boxes.forEach(function(b){b.remove()});boxes=[];out.textContent="";sc.style.opacity=0}
+function box(r,n){var b=document.createElement("i");b.className="bb";b.dataset.n=("0"+n).slice(-2);b.style.cssText="left:"+r[0]+"%;top:"+r[1]+"%;width:"+r[2]+"%;height:"+r[3]+"%";doc.appendChild(b);boxes.push(b);return b}
+function still(){clear();doc.classList.add("in");R.forEach(function(r,i){box(r,i+1).classList.add("rd")});out.textContent=R.map(function(r){return r[4]}).join("\n");step(3)}
+async function play(){
+var me=++id;
+clear();doc.classList.remove("in");step(0);void doc.offsetWidth;doc.classList.add("in");
+await wait(1200);if(me!==id)return;
+step(1);sc.style.opacity=1;
+var h=doc.clientHeight,t0=performance.now(),k=0,dur=2400;
+await new Promise(function(res){(function f(t){
+if(me!==id)return res();
+var p=Math.min(1,(t-t0)/dur),y=p*h;
+sc.style.transform="translateY("+y+"px)";
+while(k<R.length&&R[k][1]/100*h<=y){box(R[k],k+1);k++}
+p<1?requestAnimationFrame(f):res();
+})(t0)});
+if(me!==id)return;
+sc.style.opacity=0;await wait(300);step(2);
+for(var i=0;i<R.length;i++){
+if(me!==id)return;
+boxes[i].classList.add("rd");
+var tx=R[i][4];
+for(var c=0;c<tx.length;c++){if(me!==id)return;out.textContent+=tx[c];await wait(16)}
+out.textContent+="\n";await wait(160);
+}
+step(3);await wait(3800);
+if(me===id)play();
+}
+new IntersectionObserver(function(es){if(es[0].isIntersecting){reduce?still():play()}else{id++}},{threshold:.3}).observe(oc);
 })();
 </script>
 <div id="pwa" role="dialog" aria-label="Installer l’application" hidden><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i><div><strong>Installer WikiMind</strong><p class="pt1">Un accès direct depuis ton écran, même sans connexion.</p><p class="pt2">Touche Partager, puis « Sur l’écran d’accueil ».</p><div class="pbt"><button class="pb" id="pi">Installer</button><button class="pn" id="pn">Plus tard</button></div></div></div>
