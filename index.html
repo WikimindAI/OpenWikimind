@@ -139,8 +139,15 @@ footer{padding:28px 0 36px;border-top:1px solid #333;display:flex;justify-conten
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
 .intro{display:none}
-.js .intro{position:fixed;inset:0;z-index:300;background:#000;display:grid;place-items:center;pointer-events:none;animation:out 1s .95s var(--e) forwards}
-.intro svg{width:min(34vw,150px);height:auto;color:#fff;animation:pop 1s var(--e) both}
+.js .intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none;animation:gone 0s 2.3s forwards}
+.js .intro::before,.js .intro::after{content:"";position:absolute;left:0;right:0;height:50.2%;background:#000;animation:shu 1.15s .95s var(--e) forwards}
+.js .intro::before{top:0}
+.js .intro::after{bottom:0;animation-name:shd}
+@keyframes shu{to{transform:translateY(-101%)}}
+@keyframes shd{to{transform:translateY(101%)}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes lgo{to{opacity:0;transform:scale(1.5)}}
+.intro svg{position:relative;z-index:1;width:min(34vw,150px);height:auto;color:#fff;animation:pop 1s var(--e) both,lgo .6s .8s var(--e) forwards}
 @keyframes out{to{transform:translateY(-100%)}}
 @keyframes pop{from{opacity:0;transform:scale(.7) rotate(-12deg)}to{opacity:1;transform:none}}
 .cur{display:none}
@@ -359,6 +366,9 @@ section.dark{will-change:clip-path}
 }
 #sb,.hmw{--sb:#cfcfcf;--sbh:#8f8f8f}
 .cb,.oo{--sb:#5a5a5a;--sbh:#9a9a9a}
+.mt span:nth-of-type(odd){font-weight:300}
+.mt span:nth-of-type(even){font-weight:700}
+.hm .c{position:relative;will-change:transform}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -909,6 +919,7 @@ var r=st.getBoundingClientRect(),p=cl((innerHeight*.85-r.top)/(innerHeight*.6),0
 words.forEach(function(w,i){w.style.opacity=(.14+.86*cl(p*(n+1.5)-i,0,1)).toFixed(2)});
 var q=dk.getBoundingClientRect(),g=cl((innerHeight-q.top)/(innerHeight*.75),0,1);
 dk.style.clipPath=g>=1?"none":"inset(0 "+((1-g)*6).toFixed(2)+"vw round "+((1-g)*36).toFixed(1)+"px)";
+var nb=dk.querySelector(".dl b");if(nb)nb.style.fontWeight=Math.round(300+400*g);
 }
 function ask(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);addEventListener("hashchange",function(){setTimeout(ask,400)});
@@ -965,6 +976,25 @@ step(3);await wait(3800);
 if(me===id)play();
 }
 new IntersectionObserver(function(es){if(es[0].isIntersecting){reduce?still():play()}else{id++}},{threshold:.3}).observe(oc);
+})();
+</script>
+<script>
+/* Catégories : les cases grossissent autour du curseur */
+(function(){
+var hm=document.querySelector(".hm");
+if(!hm||matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(pointer:fine)").matches)return;
+var cells=[],cen=[],gx=-999,gy=-999,t=false;
+function cache(){var r=hm.getBoundingClientRect();cells=[].slice.call(hm.querySelectorAll(".c"));cen=cells.map(function(c){var b=c.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2]})}
+function fish(){
+t=false;var r=hm.getBoundingClientRect(),ox=gx-r.left,oy=gy-r.top;
+cells.forEach(function(c,i){
+var w=Math.max(0,1-Math.hypot(ox-cen[i][0],oy-cen[i][1])/120);
+if(w>0||c._w){c._w=w;c.style.transform=w?"scale("+(1+.55*w).toFixed(3)+")":"";c.style.zIndex=w>.5?2:""}
+});
+}
+hm.addEventListener("pointerenter",cache);
+hm.addEventListener("pointermove",function(e){gx=e.clientX;gy=e.clientY;if(!t){t=true;requestAnimationFrame(fish)}});
+hm.addEventListener("pointerleave",function(){gx=gy=-999;fish()});
 })();
 </script>
 <div id="pwa" role="dialog" aria-label="Installer l’application" hidden><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i><div><strong>Installer WikiMind</strong><p class="pt1">Un accès direct depuis ton écran, même sans connexion.</p><p class="pt2">Touche Partager, puis « Sur l’écran d’accueil ».</p><div class="pbt"><button class="pb" id="pi">Installer</button><button class="pn" id="pn">Plus tard</button></div></div></div>
