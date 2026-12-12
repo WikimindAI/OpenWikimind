@@ -316,6 +316,15 @@ details p{margin-top:10px;color:#555;max-width:60ch}
 @media(hover:none){.spot{display:none}}
 .rw{display:block;font-style:normal;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .rw.nt{transition:none}
+.stm{padding:clamp(80px,13vw,190px) 0}
+.stm p{max-width:20ch;font-size:clamp(2.1rem,5.6vw,5.4rem);font-weight:600;letter-spacing:-.045em;line-height:1.06}
+.stm p span{opacity:.14}
+section.dark{will-change:clip-path}
+.mq{overflow:hidden;padding:clamp(28px,4.5vw,64px) 0;border-block:1px solid var(--b)}
+.mt{display:flex;align-items:center;width:max-content;will-change:transform}
+.mt span{padding-right:.35em;font-size:clamp(3.2rem,10vw,9rem);font-weight:600;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.mt span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px #000}
+.sg{flex:none;width:clamp(2.4rem,7vw,6.2rem);height:auto;margin-right:.35em;color:#000}
 @media(max-width:900px){
 :root{--sw:0px}
 #top{display:flex;position:fixed;top:0;left:0;right:0;height:64px;padding:0 var(--pad);align-items:center;justify-content:flex-start;gap:6px;background:var(--w);color:#000;border-bottom:1px solid var(--l);z-index:90}
@@ -384,8 +393,9 @@ main{margin-left:0;padding-top:64px}
 <a class="btn" href="#m-5b">Voir les modèles <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
 </div>
 </div>
+<section class="stm"><div class="wrap"><p id="stm">Des modèles légers, rapides et ouverts, pensés pour tourner chez toi.</p></div></section>
 <!-- Chaque semaine : changer data-to ET le nombre affiché -->
-<section class="dark"><div class="wrap dl rv"><b data-to="40163" data-dur="15000">40 163</b><span>téléchargements de nos modèles sur Hugging Face</span></div></section>
+<section class="dark"><div class="wrap dl rv"><b data-to="40464" data-dur="15000">40 464</b><span>téléchargements de nos modèles sur Hugging Face</span></div></section>
 <section><div class="wrap">
 <div class="head"><h2>Même question, deux vitesses</h2></div>
 <div class="dm">
@@ -394,6 +404,7 @@ main{margin-left:0;padding-top:64px}
 </div>
 <div class="dn"><span>Vitesses mesurées sur notre banc : 20,2 contre 4,7 jetons par seconde.</span><button class="btn" id="rp">Autre question</button></div>
 </div></section>
+<div class="mq" aria-hidden="true"><div class="mt"><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>WikiMind 4</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>MoE</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Chat</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Coder</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg><span>Math</span><svg class="sg" viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></div></div>
 <section><div class="wrap">
 <div class="head"><h2>Trois familles</h2></div>
 <div class="stk"><a class="sc" style="--i:0" href="#m-100m"><div class="st"><div><h3>WikiMind 4 100M</h3><p>Chat, complétion, engram</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>100M</b><i class="dim"></i></a><a class="sc lt" style="--i:1" href="#m-5b"><div class="st"><div><h3>WikiMind 4 5B E2B</h3><p>Généraliste, code, maths</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>5B</b><i class="dim"></i></a><a class="sc" style="--i:2" href="#m-moe"><div class="st"><div><h3>WikiMind MoE</h3><p>Mélange d’experts, 0,9B actifs</p></div><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></div><b>3B</b><i class="dim"></i></a></div>
@@ -844,6 +855,40 @@ mk.style.setProperty("--ex",(v*a).toFixed(3));requestAnimationFrame(f);
 }
 mk.addEventListener("click",function(){pop(1)});
 setTimeout(function(){if(home.classList.contains("on")&&scrollY<80)pop(.4)},7500);
+})();
+</script>
+<script>
+/* Accueil : phrase qui s'allume, bande qui s'élargit, bandeau de modèles */
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,home=document.getElementById("accueil");
+var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var st=document.getElementById("stm"),words=[],dk=document.querySelector("#accueil section.dark");
+var txt=st.textContent.trim();st.setAttribute("aria-label",txt);st.textContent="";
+txt.split(" ").forEach(function(w,i,a){var sp=document.createElement("span");sp.textContent=w;sp.setAttribute("aria-hidden","true");st.appendChild(sp);words.push(sp);if(i<a.length-1)st.appendChild(document.createTextNode(" "))});
+if(reduce){words.forEach(function(w){w.style.opacity=1});return}
+var tk=false;
+function upd(){
+tk=false;if(!home.classList.contains("on"))return;
+var r=st.getBoundingClientRect(),p=cl((innerHeight*.85-r.top)/(innerHeight*.6),0,1),n=words.length;
+words.forEach(function(w,i){w.style.opacity=(.14+.86*cl(p*(n+1.5)-i,0,1)).toFixed(2)});
+var q=dk.getBoundingClientRect(),g=cl((innerHeight-q.top)/(innerHeight*.75),0,1);
+dk.style.clipPath=g>=1?"none":"inset(0 "+((1-g)*6).toFixed(2)+"vw round "+((1-g)*36).toFixed(1)+"px)";
+}
+function ask(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);addEventListener("hashchange",function(){setTimeout(ask,400)});
+upd();
+var mq=document.querySelector(".mq"),mt=mq.querySelector(".mt"),x=0,vel=0,dir=-1,last=scrollY,on=false,half=0;
+function mf(){
+if(!on)return;
+var y=scrollY,dv=y-last;last=y;
+if(dv)dir=dv>0?-1:1;
+vel+=(Math.min(Math.abs(dv),60)*.35-vel)*.08;
+x+=dir*(.8+vel);
+if(x<=-half)x+=half;if(x>0)x-=half;
+mt.style.transform="translate3d("+x.toFixed(1)+"px,0,0) skewX("+(-dir*Math.min(vel,12)*.5).toFixed(2)+"deg)";
+requestAnimationFrame(mf);
+}
+new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on){half=mt.scrollWidth/2;last=scrollY;requestAnimationFrame(mf)}}).observe(mq);
 })();
 </script>
 <div id="pwa" role="dialog" aria-label="Installer l’application" hidden><i class="lg"><svg viewBox="30 60 640 590" aria-hidden="true"><use href="#lg"/></svg></i><div><strong>Installer WikiMind</strong><p class="pt1">Un accès direct depuis ton écran, même sans connexion.</p><p class="pt2">Touche Partager, puis « Sur l’écran d’accueil ».</p><div class="pbt"><button class="pb" id="pi">Installer</button><button class="pn" id="pn">Plus tard</button></div></div></div>
